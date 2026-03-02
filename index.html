@@ -617,7 +617,7 @@
     </nav>
 
     <!-- ===================== MAIN ===================== -->
-    <main class="pt-16 min-h-screen relative z-10">
+    <main id="main-content" class="pt-16 min-h-screen relative z-10">
 
         <!-- ========== VUE : ACCUEIL ========== -->
         <section id="view-accueil" class="view active">
@@ -652,8 +652,8 @@
                                 class="text-gradient-green">Résultats mesurables en production.</span>
                         </p>
                         <p class="text-base text-gray-500 leading-relaxed mb-10 max-w-xl fade-in text-balance">
-                            Cabinet indépendant d'ingénierie réseau. Expertise certifiée haut niveau (CWNE, CCIE Wireless).
-                            Chaque livrable est un plan d'action exécutable.
+                            Cabinet indépendant d'ingénierie réseau intervenant sur des environnements critiques.
+                            Expertise certifiée haut niveau (CWNE, CCIE Wireless). Chaque livrable est un plan d'action exécutable.
                         </p>
                         <!-- Micro-preuves -->
                         <div class="flex flex-wrap items-center gap-4 mb-10 fade-in">
@@ -708,7 +708,7 @@
                 </div>
             </div>
             <!-- ORNET — Ingénierie réseau complète (6 blocs cycle complet) -->
-            <div class="py-24 fade-in" id="cycle-complet">
+            <div class="py-20 fade-in" id="cycle-complet">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center max-w-2xl mx-auto mb-16">
                         <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-4">
@@ -928,7 +928,7 @@
             </div>
 
             <!-- Notre Méthodologie -->
-            <div class="py-28 fade-in">
+            <div class="py-20 fade-in">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center max-w-2xl mx-auto mb-16">
                         <div
@@ -1033,7 +1033,7 @@
             </div>
 
             <!-- Offres — 3 niveaux structurés -->
-            <div class="py-24 fade-in relative overflow-hidden">
+            <div class="py-20 fade-in relative overflow-hidden">
                 <div class="absolute inset-0 bg-gradient-to-b from-transparent via-accent-cyan/[0.02] to-transparent pointer-events-none"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div class="text-center max-w-2xl mx-auto mb-16">
@@ -1338,7 +1338,7 @@
                         <div class="faq-item">
                             <div class="faq-toggle text-white font-medium"
                                 onclick="this.parentElement.classList.toggle('open')">
-                                <span>Travaillez-vous avec ma marque réseau préférée ?</span>
+                                <span>Travaillez-vous avec ma marque réseau ?</span>
                                 <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1346,15 +1346,13 @@
                                 </svg>
                             </div>
                             <div class="faq-answer text-sm text-gray-400">
-                                Oui. Nous sommes indépendants et travaillons avec Cisco (Catalyst, Meraki), Aruba,
-                                Juniper Mist, Ruckus, et tous les constructeurs majeurs. Notre recommandation est basée
-                                sur vos besoins, pas sur un partenariat commercial.
+                                Oui. Cabinet indépendant : Cisco, Aruba, Juniper Mist, Ruckus — notre recommandation est basée sur vos besoins, pas un partenariat constructeur.
                             </div>
                         </div>
                         <div class="faq-item">
                             <div class="faq-toggle text-white font-medium"
                                 onclick="this.parentElement.classList.toggle('open')">
-                                <span>Combien coûte un audit Wi-Fi ?</span>
+                                <span>Combien coûte un audit et combien de temps ça prend ?</span>
                                 <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1362,10 +1360,9 @@
                                 </svg>
                             </div>
                             <div class="faq-answer text-sm text-gray-400">
-                                Un audit expert ORNET (survey Ekahau + analyse spectrale + rapport root-cause) dure 3 à 5 jours.
-                                Ordre de grandeur : site mono-bâtiment = 5 000–8 000 € · campus multi-bâtiments ou entrepôt &gt;20 000 m² = 10 000–20 000 €.
-                                Mission architecture complète (audit + design + pilotage) : sur devis selon le périmètre.
-                                Chaque proposition est personnalisée et inclut un cadrage précis du ROI attendu.
+                                Audit seul : 3–5 jours, 5 000–8 000 € (mono-bâtiment) à 10 000–20 000 € (campus/entrepôt).
+                                Mission complète (audit + design + pilotage) : 4–8 semaines, sur devis.
+                                Chaque proposition inclut un cadrage précis du ROI attendu.
                             </div>
                         </div>
                         <div class="faq-item">
@@ -1379,15 +1376,13 @@
                                 </svg>
                             </div>
                             <div class="faq-answer text-sm text-gray-400">
-                                Heatmaps RSSI/SNR/Débit par bande, tableau inventaire AP, analyse spectrale des
-                                interférences, plan d'action priorisé (Quick Wins + projets structurels), et rapport
-                                complet avec recommandations budgétaires.
+                                Heatmaps RSSI/SNR/Débit, inventaire AP, analyse spectrale, plan d'action priorisé (Quick Wins + projets structurels) et rapport complet avec recommandations budgétaires.
                             </div>
                         </div>
                         <div class="faq-item">
                             <div class="faq-toggle text-white font-medium"
                                 onclick="this.parentElement.classList.toggle('open')">
-                                <span>Combien de temps dure un engagement ?</span>
+                                <span>Quelle différence avec l'audit d'un intégrateur ?</span>
                                 <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1395,14 +1390,13 @@
                                 </svg>
                             </div>
                             <div class="faq-answer text-sm text-gray-400">
-                                Audit seul : 3–5 jours (on-site si nécessaire). Audit + Architecture + Pilotage
-                                déploiement : 4–8 semaines. Nous nous adaptons à votre planning et vos contraintes.
+                                Un intégrateur vérifie que ses AP fonctionnent. Nous cherchons la cause racine : analyse spectrale, corrélation PCAP, diagnostic roaming, airtime. Indépendant et orienté performance, pas vente de matériel.
                             </div>
                         </div>
                         <div class="faq-item">
                             <div class="faq-toggle text-white font-medium"
                                 onclick="this.parentElement.classList.toggle('open')">
-                                <span>Quelle est la différence entre votre audit et celui d'un intégrateur ?</span>
+                                <span>Projet ponctuel ou support continu ?</span>
                                 <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1410,15 +1404,13 @@
                                 </svg>
                             </div>
                             <div class="faq-answer text-sm text-gray-400">
-                                Un intégrateur vérifie que ses AP fonctionnent. Nous, nous cherchons la cause racine :
-                                analyse spectrale, corrélation PCAP, diagnostic roaming, mesure d'airtime. Notre audit
-                                est indépendant et orienté performance, pas vente de matériel.
+                                Les deux. Mode projet (audit, design, déploiement) et support récurrent (troubleshooting, optimisation RF, MCO). On-site ou à distance selon le besoin. PME comme grands comptes.
                             </div>
                         </div>
                         <div class="faq-item">
                             <div class="faq-toggle text-white font-medium"
                                 onclick="this.parentElement.classList.toggle('open')">
-                                <span>Quelles sont vos certifications ?</span>
+                                <span>Wi-Fi 6E / Wi-Fi 7 : vous maîtrisez ?</span>
                                 <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1426,55 +1418,7 @@
                                 </svg>
                             </div>
                             <div class="faq-answer text-sm text-gray-400">
-                                Expertise certifiée haut niveau : CWNE, CCIE Wireless, Ekahau ECSE, Aruba ACMP — les plus hautes certifications Wi-Fi et réseau, indépendantes de tout constructeur.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-toggle text-white font-medium"
-                                onclick="this.parentElement.classList.toggle('open')">
-                                <span>Vous faites du support en continu ou juste du consulting ?</span>
-                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </div>
-                            <div class="faq-answer text-sm text-gray-400">
-                                Les deux. Nous intervenons en mode projet (audit, design, déploiement) et en support
-                                récurrent (troubleshooting, optimisation RF, MCO). Intervention sur site ou à distance
-                                selon le besoin.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-toggle text-white font-medium"
-                                onclick="this.parentElement.classList.toggle('open')">
-                                <span>Je suis une TPE/PME, c'est pour moi ?</span>
-                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </div>
-                            <div class="faq-answer text-sm text-gray-400">
-                                Absolument. Nous travaillons avec des PME de 50 postes comme avec des groupes
-                                internationaux. L'approche reste la même : diagnostic factuel, recommandations
-                                priorisées, budget maîtrisé.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-toggle text-white font-medium"
-                                onclick="this.parentElement.classList.toggle('open')">
-                                <span>Pouvez-vous m'aider en migration Wi-Fi 6E / Wi-Fi 7 ?</span>
-                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </div>
-                            <div class="faq-answer text-sm text-gray-400">
-                                Oui. Nous concevons des architectures Wi-Fi 6E et Wi-Fi 7 (802.11be) intégrant MLO,
-                                6 GHz et les derniers AP Cisco CW9176/9178. Nous vous aidons à évaluer le ROI réel
-                                avant d'investir.
+                                Oui. Architectures 6E/7 (802.11be) avec MLO, 6 GHz, derniers AP Cisco CW9176/9178. Nous évaluons le ROI réel avant d'investir.
                             </div>
                         </div>
                         <div class="faq-item">
@@ -1488,12 +1432,7 @@
                                 </svg>
                             </div>
                             <div class="faq-answer text-sm text-gray-400">
-                                La valeur d'ISE réside dans la segmentation dynamique (TrustSec) et le profiling avancé.
-                                Plutôt qu'un VLAN statique par port, ISE identifie en temps réel qui/quoi se connecte
-                                (identité, type de device, posture) et assigne un Security Group Tag (SGT) avec des
-                                droits d'accès adaptés. C'est cette intelligence centralisée — profiling IoT, portails
-                                guest, politiques différenciées — qui transforme votre réseau en architecture Zero
-                                Trust.
+                                Segmentation dynamique (TrustSec) et profiling avancé. ISE identifie qui/quoi se connecte et assigne un Security Group Tag avec droits adaptés. C'est ce qui transforme votre réseau en architecture Zero Trust.
                             </div>
                         </div>
                     </div>
@@ -1550,6 +1489,22 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Mini cas concret + workflow -->
+                    <div class="mt-8 bg-dark-800/40 rounded-xl p-6 border border-white/5">
+                        <p class="text-xs text-accent-cyan font-semibold uppercase tracking-wider mb-3">Exemple concret</p>
+                        <p class="text-sm text-gray-400 mb-4">Détection proactive de dégradation RF via API WLC + alerting Slack → intervention avant impact métier.</p>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="bg-dark-700 text-gray-300 px-3 py-1.5 rounded-lg font-medium">WLC API</span>
+                            <svg class="w-4 h-4 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            <span class="bg-dark-700 text-gray-300 px-3 py-1.5 rounded-lg font-medium">Script / Automation</span>
+                            <svg class="w-4 h-4 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            <span class="bg-dark-700 text-gray-300 px-3 py-1.5 rounded-lg font-medium">Dashboard</span>
+                            <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            <span class="bg-dark-700 text-gray-300 px-3 py-1.5 rounded-lg font-medium">Alerting Slack</span>
+                            <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            <span class="bg-accent-green/10 text-accent-green px-3 py-1.5 rounded-lg font-semibold">Action corrective</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1600,8 +1555,60 @@
                 </div>
             </div>
 
+            <!-- Lab ORNET — Outils internes -->
+            <div class="py-20 fade-in" id="lab-section">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-4">
+                            <span class="w-8 h-px bg-accent-cyan"></span><span>Lab ORNET</span>
+                        </div>
+                        <h2 class="text-3xl font-bold mb-4">Outils d'ingénierie</h2>
+                        <p class="text-gray-400">Développés en interne pour fiabiliser nos missions. Mis à disposition librement.</p>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Outil 1: RF Calculator -->
+                        <div class="glass-card rounded-2xl p-6 text-center fade-in group cursor-pointer" onclick="alert('RF Calculator — Disponible prochainement')">
+                            <div class="w-12 h-12 gradient-blue rounded-xl flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            </div>
+                            <h3 class="font-semibold mb-2 text-white text-sm">RF Calculator</h3>
+                            <p class="text-xs text-gray-500">FSPL, budget de liaison, portée estimée par bande (2.4 / 5 / 6 GHz).</p>
+                            <span class="inline-block mt-3 text-xs text-accent-cyan font-medium">Bientôt disponible →</span>
+                        </div>
+                        <!-- Outil 2: CCI Checker -->
+                        <div class="glass-card rounded-2xl p-6 text-center fade-in group cursor-pointer" onclick="alert('CCI Checker — Disponible prochainement')">
+                            <div class="w-12 h-12 gradient-blue rounded-xl flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.858 15.355-5.858 21.213 0"/></svg>
+                            </div>
+                            <h3 class="font-semibold mb-2 text-white text-sm">CCI Checker</h3>
+                            <p class="text-xs text-gray-500">Vérification Co-Channel Interference et plan de canaux optimal.</p>
+                            <span class="inline-block mt-3 text-xs text-accent-cyan font-medium">Bientôt disponible →</span>
+                        </div>
+                        <!-- Outil 3: Subnet Calculator -->
+                        <div class="glass-card rounded-2xl p-6 text-center fade-in group cursor-pointer" onclick="alert('Subnet Calculator — Disponible prochainement')">
+                            <div class="w-12 h-12 gradient-green rounded-xl flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+                            </div>
+                            <h3 class="font-semibold mb-2 text-white text-sm">Subnet Calculator</h3>
+                            <p class="text-xs text-gray-500">Découpage VLAN/subnet, calcul CIDR, planification IP pour ISE.</p>
+                            <span class="inline-block mt-3 text-xs text-accent-green font-medium">Bientôt disponible →</span>
+                        </div>
+                        <!-- Outil 4: MAC Converter -->
+                        <div class="glass-card rounded-2xl p-6 text-center fade-in group cursor-pointer" onclick="alert('MAC Converter — Disponible prochainement')">
+                            <div class="w-12 h-12 gradient-green rounded-xl flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                            <h3 class="font-semibold mb-2 text-white text-sm">MAC Converter</h3>
+                            <p class="text-xs text-gray-500">Conversion format MAC, lookup OUI vendor, détection randomisation.</p>
+                            <span class="inline-block mt-3 text-xs text-accent-green font-medium">Bientôt disponible →</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-xs text-gray-600 mt-8">Outils développés par ORNET pour nos missions terrain. Open-source et gratuits.</p>
+                </div>
+            </div>
+
             <!-- CTA final — Unique et clair -->
-            <div class="py-24 fade-in relative overflow-hidden">
+            <div class="py-20 fade-in relative overflow-hidden">
                 <div class="absolute inset-0 bg-gradient-to-b from-dark-950 via-accent-blue/[0.03] to-dark-950 pointer-events-none"></div>
                 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
                     <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-6">
@@ -4346,11 +4353,11 @@
                                     </svg>
                                 </div>
                                 <h3 class="text-lg font-bold text-white mb-2">🛠 Engineering Lab</h3>
-                                <p class="text-sm text-gray-400 mb-4">Calculateurs RF, Subnet, FSPL, MAC Converter — les
-                                    outils terrain de l'ingénieur réseau.</p>
-                                <a href="#"
-                                    class="inline-flex items-center gap-2 text-accent-cyan text-sm font-semibold hover:underline transition-colors">
-                                    Accéder aux outils
+                                <p class="text-sm text-gray-400 mb-4">Outils internes développés pour fiabiliser et industrialiser nos missions d'ingénierie.</p>
+                                <a href="#" data-view="accueil" data-scroll="lab-section"
+                                    class="inline-flex items-center gap-2 text-accent-cyan text-sm font-semibold hover:underline transition-colors"
+                                    onclick="document.getElementById('lab-section')?.scrollIntoView({behavior:'smooth'})">
+                                    Voir les outils
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -4358,23 +4365,12 @@
                                 </a>
                             </div>
 
-                            <!-- CTA Audit Découverte -->
-                            <div class="glass-card rounded-2xl p-6 text-center">
-                                <div
-                                    class="w-12 h-12 rounded-xl gradient-blue flex items-center justify-center mx-auto mb-4">
-                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                </div>
-                                <h4 class="text-base font-bold text-white mb-2">Besoin d'un audit ?</h4>
-                                <p class="text-sm text-gray-400 mb-4">30 min d'échange gratuit pour évaluer votre
-                                    infrastructure.</p>
-                                <a href="#"
-                                    onclick="Calendly.initPopupWidget({url:'https://calendly.com/r-okemba-ornetwork/30min'});return false;"
-                                    class="inline-flex items-center justify-center w-full px-4 py-3 gradient-blue text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all text-sm">
-                                    Demander un audit
+                            <!-- CTA unique blog sidebar -->
+                            <div class="glass-card rounded-2xl p-5 text-center">
+                                <p class="text-sm text-gray-400 mb-3">Un sujet technique à discuter ?</p>
+                                <a href="#" data-view="contact"
+                                    class="inline-flex items-center justify-center w-full px-4 py-2.5 border border-white/15 text-white font-medium rounded-lg hover:border-accent-cyan/40 hover:text-accent-cyan transition-all text-sm">
+                                    Poser une question technique
                                 </a>
                             </div>
                         </div>
@@ -4639,30 +4635,34 @@
 
         <!-- ========== VUE : CONTACT ========== -->
         <section id="view-contact" class="view">
-            <div class="py-20 md:py-28">
+            <div class="py-10 md:py-14">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <!-- Mini hero contact -->
-                    <div class="max-w-3xl mb-10 fade-in">
-                        <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-4">
-                            <span class="w-8 h-px bg-accent-cyan"></span><span>Contact</span>
-                        </div>
-                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Discutons de votre projet</h2>
-                        <p class="text-lg text-gray-400">Décrivez votre besoin, nous vous répondons sous 24h.</p>
-                    </div>
-                    <!-- Bloc rassurant -->
-                    <div class="glass-card rounded-2xl p-6 mb-10 fade-in" style="border-color:rgba(0,212,255,.1)">
-                        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
-                            <div class="w-10 h-10 gradient-blue rounded-xl flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <!-- Hero contact compact + bloc rassurant intégré -->
+                    <div class="grid lg:grid-cols-2 gap-8 mb-8 fade-in items-start">
+                        <div>
+                            <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-4">
+                                <span class="w-8 h-px bg-accent-cyan"></span><span>Contact</span>
                             </div>
-                            <div>
-                                <p class="text-white font-semibold mb-1">En 30 minutes, vous saurez :</p>
-                                <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-400">
-                                    <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Si votre problème est simple</span>
-                                    <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>S'il nécessite un audit</span>
-                                    <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Quel budget prévoir</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Discutons de votre<br>architecture réseau.</h2>
+                            <p class="text-gray-400 mb-6">Décrivez votre besoin, nous vous répondons sous 24h.</p>
+                            <!-- Bloc rassurant -->
+                            <div class="glass-card rounded-xl p-5" style="border-color:rgba(0,212,255,.1)">
+                                <p class="text-white font-semibold text-sm mb-3">En 30 minutes, vous saurez :</p>
+                                <div class="space-y-2 text-sm text-gray-400">
+                                    <span class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-accent-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Si le problème est simple</span>
+                                    <span class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-accent-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>S'il nécessite un audit structuré</span>
+                                    <span class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-accent-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Quel budget prévoir</span>
+                                    <span class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-accent-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Si ORNET est le bon interlocuteur</span>
                                 </div>
                             </div>
+                        </div>
+                        <!-- Calendly CTA rapide -->
+                        <div class="flex items-center justify-center lg:justify-end">
+                            <a href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/r-okemba-ornetwork/30min'});return false;"
+                                class="group inline-flex items-center justify-center px-8 py-4 gradient-blue text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all text-base">
+                                Réserver un appel stratégique
+                                <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
                         </div>
                     </div>
                     <div class="grid lg:grid-cols-5 gap-8">
@@ -4727,6 +4727,12 @@
                                         class="w-full px-4 py-3 bg-dark-800 border border-white/10 rounded-lg text-white placeholder-gray-600 focus:border-accent-cyan focus:outline-none transition text-sm resize-none"
                                         placeholder="Contexte, périmètre, contraintes, objectif..."></textarea>
                                 </div>
+                                <!-- NDA -->
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="nda-contact" name="nda"
+                                        class="w-4 h-4 rounded border-white/20 bg-dark-800 text-accent-cyan focus:ring-accent-cyan/50">
+                                    <label for="nda-contact" class="text-sm text-gray-400">NDA nécessaire avant échange</label>
+                                </div>
                                 <!-- Consentement RGPD -->
                                 <div class="flex items-start gap-3">
                                     <input type="checkbox" id="rgpd-contact" name="rgpd" required
@@ -4736,7 +4742,7 @@
                                     </label>
                                 </div>
                                 <button type="submit"
-                                    class="w-full py-3.5 gradient-blue text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all text-sm">Envoyer la demande</button>
+                                    class="w-full py-3.5 gradient-blue text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all text-sm">Réserver un appel stratégique</button>
                             </form>
                         </div>
                         <!-- Sidebar contact -->
@@ -4828,6 +4834,14 @@
                         </div>
                     </div>
                 </div>
+                    <!-- Bloc crédibilité sous formulaire -->
+                    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-10 text-xs text-gray-500 fade-in">
+                        <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><strong class="text-gray-300">150+</strong> sites audités</span>
+                        <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><strong class="text-gray-300">12+</strong> ans terrain</span>
+                        <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Indépendant constructeur</span>
+                        <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Expertise certifiée haut niveau</span>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -4882,6 +4896,9 @@
                     <ul class="space-y-2 text-sm text-gray-500">
                         <li><a href="#" data-view="blog" class="hover:text-accent-cyan transition-colors">Blog
                                 technique</a></li>
+                        <li><a href="#" data-view="accueil" class="hover:text-accent-cyan transition-colors"
+                                onclick="setTimeout(()=>document.getElementById('lab-section')?.scrollIntoView({behavior:'smooth'}),100)">Lab
+                                — Outils</a></li>
                         <li><a href="https://www.linkedin.com/in/romaric-okemba-27833230/" target="_blank"
                                 class="hover:text-accent-cyan transition-colors">LinkedIn</a></li>
                         <li><a href="#"
