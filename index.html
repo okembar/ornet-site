@@ -53,6 +53,7 @@
     <!-- Calendly -->
     <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
     <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
     <style>
         * {
             font-family: 'Inter', sans-serif;
@@ -681,30 +682,14 @@
                     <div class="max-w-3xl">
                         <h1
                             class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.08] tracking-tight mb-6 fade-in text-balance">
-                            Ingénierie Wi-Fi & NAC<br><span class="text-gradient-blue">Performance mesurée. Sécurité maîtrisée.</span>
+                            Ingénierie Wi-Fi & NAC
                         </h1>
-                        <p
-                            class="text-xl sm:text-2xl text-gray-300 font-medium leading-snug mb-4 max-w-2xl fade-in text-balance">
-                            Architecture. Intégration. Sécurisation. Industrialisation.<br class="hidden sm:block"> <span
-                                class="text-gradient-green">Résultats mesurables en production.</span>
+                        <p class="text-xl sm:text-2xl text-gray-300 font-medium leading-snug mb-10 max-w-2xl fade-in text-balance">
+                            Ingénierie réseau orientée production. <span class="text-gradient-blue">Performance mesurée. Sécurité maîtrisée.</span>
                         </p>
-                        <p class="text-base text-gray-500 leading-relaxed mb-10 max-w-xl fade-in text-balance">
-                            Ingénierie réseau orientée production. Architecture durable. Cabinet indépendant.
-                        </p>
-                        <!-- Micro-preuves -->
-                        <div class="flex flex-wrap items-center gap-4 mb-10 fade-in">
-                            <div class="inline-flex items-center space-x-2 glass rounded-full px-4 py-1.5 text-xs font-medium text-gray-300">
-                                <span class="w-2 h-2 rounded-full bg-accent-green pulse-dot"></span>
-                                <span>150+ sites audités</span>
-                            </div>
-                            <div class="inline-flex items-center space-x-2 glass rounded-full px-4 py-1.5 text-xs font-medium text-gray-300">
-                                <span class="w-2 h-2 rounded-full bg-accent-cyan"></span>
-                                <span>12+ ans terrain</span>
-                            </div>
-                            <div class="inline-flex items-center space-x-2 glass rounded-full px-4 py-1.5 text-xs font-medium text-gray-300">
-                                <span class="w-2 h-2 rounded-full bg-accent-cyan"></span>
-                                <span>100% indépendant</span>
-                            </div>
+                        <div class="flex items-center gap-2 mb-10 fade-in">
+                            <span class="w-2 h-2 rounded-full bg-accent-green pulse-dot"></span>
+                            <span class="text-sm text-gray-400 font-medium">Cabinet indépendant — 150+ sites audités — 12+ ans terrain</span>
                         </div>
                         <!-- CTA hiérarchisés -->
                         <div class="flex flex-col sm:flex-row gap-4 fade-in">
@@ -1449,7 +1434,7 @@
                             <span class="w-8 h-px bg-accent-cyan"></span><span>Lab ORNET</span>
                         </div>
                         <h2 class="text-3xl font-bold mb-4">Outils d'ingénierie réseau</h2>
-                        <p class="text-gray-400">Outils développés en interne pour fiabiliser et industrialiser nos missions terrain. Utilisés sur des environnements critiques multi-sites.</p>
+                        <p class="text-gray-400">Outils d'ingénierie développés en interne. Aide au pré-diagnostic et à la conception.</p>
                     </div>
 
                     <!-- ═══ RF CALCULATOR — Version avancée ═══ -->
@@ -1504,6 +1489,25 @@
                                         <option value="25">Rack métallique / cloison métal (25 dB)</option>
                                     </select>
                                 </div>
+                                <div>
+                                    <label class="block text-xs text-gray-400 mb-1.5 font-medium">Nombre d'obstacles</label>
+                                    <input type="number" id="rf-obstacle-count" value="1" min="0" max="10" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-accent-cyan transition-colors">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1.5 font-medium">Noise Floor (dBm)</label>
+                                        <input type="number" id="rf-noise-floor" value="-85" min="-110" max="-60" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1.5 font-medium">Largeur canal</label>
+                                        <select id="rf-channel-width" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan transition-colors">
+                                            <option value="20">20 MHz</option>
+                                            <option value="40">40 MHz</option>
+                                            <option value="80" selected>80 MHz</option>
+                                            <option value="160">160 MHz</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
                             <div class="space-y-4">
                                 <div class="bg-dark-800/60 rounded-xl p-5 border border-white/5">
@@ -1516,6 +1520,8 @@
                                         <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">SNR estimé</span><span id="rf-snr" class="text-sm font-semibold text-white">—</span></div>
                                         <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">MCS / Débit approx.</span><span id="rf-mcs" class="text-sm font-semibold text-accent-green">—</span></div>
                                     </div>
+                                    <div id="rf-roaming-warn" class="hidden text-xs text-yellow-400 bg-yellow-500/10 px-3 py-2 rounded-lg mt-2"></div>
+                                    <div id="rf-snr-warn" class="hidden text-xs text-orange-400 bg-orange-500/10 px-3 py-2 rounded-lg mt-1"></div>
                                 </div>
                                 <!-- RSSI vs Distance mini-chart -->
                                 <div class="bg-dark-800/60 rounded-xl p-4 border border-white/5">
@@ -1523,6 +1529,10 @@
                                     <canvas id="rf-chart" class="w-full" style="height:100px;display:block"></canvas>
                                 </div>
                                 <p class="text-[10px] text-yellow-500/70 flex items-center gap-1"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4.5c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>Modèle théorique — résultats à valider par mesure terrain</p>
+                                <div class="flex gap-2 mt-3">
+                                    <button onclick="exportLabPDF('RF Calculator')" class="flex-1 py-2 text-xs font-medium text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors">Export rapport technique</button>
+                                    <button onclick="saveSimulation('RF Calculator')" class="px-3 py-2 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-green/30 hover:text-accent-green transition-colors">Sauvegarder</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1583,10 +1593,16 @@
                                     <div class="flex justify-between items-center"><span class="text-xs text-gray-500">Risque</span><span id="cci-risk" class="text-sm font-bold px-3 py-1 rounded-full">—</span></div>
                                     <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">Densité AP</span><span id="cci-density" class="text-xs text-gray-300">—</span></div>
                                     <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">Clients/AP</span><span id="cci-clients-per-ap" class="text-xs text-gray-300">—</span></div>
+                                    <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">Airtime estimé</span><span id="cci-airtime" class="text-xs text-gray-300">—</span></div>
                                 </div>
+                                <div id="cci-clients-warn" class="hidden text-xs text-yellow-400 bg-yellow-500/10 px-3 py-2 rounded-lg mt-2"></div>
                                 <div class="border-t border-white/5 mt-3 pt-3">
                                     <h5 class="text-[10px] text-gray-500 uppercase font-semibold mb-2">Recommandations</h5>
                                     <div id="cci-recs" class="space-y-1 text-xs text-gray-400"></div>
+                                </div>
+                                <div class="flex gap-2 mt-3">
+                                    <button onclick="exportLabPDF('CCI Checker')" class="flex-1 py-2 text-xs font-medium text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors">Export rapport technique</button>
+                                    <button onclick="saveSimulation('CCI Checker')" class="px-3 py-2 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-green/30 hover:text-accent-green transition-colors">Sauvegarder</button>
                                 </div>
                             </div>
                         </div>
@@ -1612,6 +1628,10 @@
                                     <button onclick="exportSubnetJSON()" class="px-3 py-2 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors" title="Copier JSON">📋 JSON</button>
                                 </div>
                                 <div id="subnet-result" class="bg-dark-800/60 rounded-lg p-4 border border-white/5 text-xs space-y-2 font-mono hidden"></div>
+                                <div class="flex gap-2 mt-2">
+                                    <button onclick="exportLabPDF('Subnet Calculator')" class="flex-1 py-1.5 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors">Export PDF</button>
+                                    <button onclick="saveSimulation('Subnet Calculator')" class="px-3 py-1.5 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-green/30 hover:text-accent-green transition-colors">Sauvegarder</button>
+                                </div>
                             </div>
                         </div>
 
@@ -4217,10 +4237,10 @@
 
         <!-- ========== VUE : CONTACT ========== -->
         <section id="view-contact" class="view">
-            <div class="py-4 md:py-6">
+            <div class="pb-4 md:pb-6">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <!-- Hero contact — titre + sous-texte immédiat -->
-                    <div class="mb-6 fade-in">
+                    <div class="mb-4 fade-in">
                         <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-3">
                             <span class="w-8 h-px bg-accent-cyan"></span><span>Contact</span>
                         </div>
@@ -4410,7 +4430,7 @@
     <!-- ========== FOOTER ========== -->
     <footer class="border-t border-white/5 py-12 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div class="grid md:grid-cols-4 gap-10 lg:gap-12 mb-8">
                 <div>
                     <div class="flex items-center gap-2.5 mb-4">
                         <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
@@ -4428,13 +4448,7 @@
                         </svg>
                         <span class="text-lg font-bold text-white">OR<span class="text-accent-cyan">NET</span></span>
                     </div>
-                    <p class="text-sm text-gray-500 leading-relaxed">Ingénierie réseau & cybersécurité. Conception,
-                        audit et sécurisation d'infrastructures Wi‑Fi et NAC.</p>
-                    <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-gray-500">
-                        <span><strong class="text-white">150+</strong> sites audités</span>
-                        <span><strong class="text-white">12+</strong> ans d'expertise</span>
-                        <span><strong class="text-white">4</strong> certifications expert</span>
-                    </div>
+                    <p class="text-sm text-gray-500 leading-relaxed">Ingénierie réseau & cybersécurité. Architecture Wi-Fi et NAC.</p>
                 </div>
                 <div>
                     <h5 class="text-sm font-semibold text-white mb-3">Expertise</h5>
@@ -4802,8 +4816,8 @@
                                 <div class="flex items-start gap-3 mb-2">
                                     <span class="text-xl">🔍</span>
                                     <div>
-                                        <h4 class="text-sm font-bold text-white mb-1">Pré-diagnostic automatique</h4>
-                                        <p id="health-diag-text" class="text-sm text-accent-cyan font-semibold"></p>
+                                        <h4 class="text-sm font-bold text-white mb-1">Pré-diagnostic</h4>
+                                        <p id="health-diag-text" class="text-base text-accent-cyan font-bold"></p>
                                     </div>
                                 </div>
                                 <p id="health-diag-detail" class="text-xs text-gray-400 mt-2 leading-relaxed"></p>
@@ -4815,9 +4829,9 @@
                                         d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
                                     </path>
                                 </svg>
-                                Recevez l'analyse complète
+                                Recevez l'analyse détaillée
                             </h4>
-                            <p class="text-xs text-gray-400 mb-4">Coordonnées pour l'envoi du rapport détaillé par un ingénieur ORNET.</p>
+                            <p class="text-xs text-gray-400 mb-4">Un ingénieur ORNET analysera vos réponses et vous enverra un rapport personnalisé.</p>
                             <div class="space-y-3">
                                 <input type="text" name="nom" required placeholder="Votre Nom & Prénom"
                                     class="w-full bg-dark-900 border border-white/10 rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-accent-cyan transition-colors shadow-inner">
@@ -4909,25 +4923,25 @@
 
                     let diagText = '', diagDetail = '';
                     if (ip === 'apipa') {
-                        diagText = 'Probabilité forte : Problème DHCP / 802.1X';
+                        diagText = 'Hypothèse probable : Problème DHCP / 802.1X';
                         diagDetail = 'L\'absence d\'IP (APIPA) indique un échec DHCP — potentiellement lié à un port non autorisé, un VLAN mal assigné, ou un serveur DHCP saturé. Un audit L2/L3 permettrait de confirmer.';
                     } else if (ping === 'echec') {
-                        diagText = 'Probabilité forte : Problème réseau L2/L3';
+                        diagText = 'Hypothèse probable : Problème réseau L2/L3';
                         diagDetail = 'IP obtenue mais gateway injoignable — potentiellement un problème de VLAN, ACL, trunk, ou spanning-tree. Vérification de la topologie L2 recommandée.';
                     } else if (dns === 'nok' && ping === 'succes') {
-                        diagText = 'Probabilité forte : Problème DNS';
+                        diagText = 'Hypothèse probable : Problème DNS';
                         diagDetail = 'Connectivité IP OK mais résolution DNS en échec — serveur DNS indisponible, mauvais serveur configuré, ou filtrage DNS. Correction généralement rapide.';
                     } else if (symptoms.includes('zones_mortes') || (symptoms.includes('deconnexions') && ping === 'aleatoire')) {
-                        diagText = 'Probabilité forte : Problème RF / Couverture';
+                        diagText = 'Hypothèse probable : Problème RF / Couverture';
                         diagDetail = 'Symptômes typiques d\'un problème de design radio : zones mortes, déconnexions aléatoires, pertes de paquets. Une étude de couverture (site survey) est recommandée.';
                     } else if (symptoms.includes('lenteurs') && ping === 'succes' && dns === 'ok') {
-                        diagText = 'Probable : Congestion Wi-Fi / CCI';
+                        diagText = 'Hypothèse probable : Congestion Wi-Fi / CCI';
                         diagDetail = 'Infrastructure fonctionnelle mais performances dégradées — souvent lié à une interférence co-canal (CCI), une mauvaise répartition des canaux, ou un dimensionnement insuffisant.';
                     } else if (symptoms.includes('securite')) {
-                        diagText = 'Recommandation : Audit sécurité réseau';
+                        diagText = 'Hypothèse probable : Faille sécurité réseau';
                         diagDetail = 'Doutes sur la sécurité réseau détectés. Un audit 802.1X/NAC avec vérification de la segmentation, du chiffrement et de l\'authentification est recommandé.';
                     } else {
-                        diagText = 'Analyse nécessaire';
+                        diagText = 'Analyse approfondie nécessaire';
                         diagDetail = 'La combinaison de symptômes nécessite une analyse approfondie par un ingénieur. Le rapport détaillé précisera les causes probables et les actions correctives.';
                     }
                     document.getElementById('health-diag-text').textContent = diagText;
@@ -5081,6 +5095,169 @@
             // === INITIAL FADE-IN ===
             setTimeout(() => animateFadeIns(document.getElementById('view-accueil')), 200);
 
+            // === LAB EXPORT PDF (jsPDF) ===
+            window.exportLabPDF = function(toolName) {
+                if (!window.jspdf) { alert('Export PDF en cours de chargement. Réessayez dans quelques secondes.'); return; }
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                // Header ORNET
+                doc.setFontSize(18);
+                doc.setTextColor(0, 122, 255);
+                doc.text('ORNET', 20, 20);
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text('Cabinet d\'ingenierie reseau & cybersecurite', 20, 28);
+                doc.setDrawColor(0, 212, 255);
+                doc.line(20, 32, 190, 32);
+                doc.setFontSize(14);
+                doc.setTextColor(0, 0, 0);
+                doc.text('Rapport technique — ' + toolName, 20, 42);
+                doc.setFontSize(9);
+                doc.setTextColor(120, 120, 120);
+                doc.text('Date : ' + new Date().toLocaleDateString('fr-FR') + ' ' + new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}), 20, 50);
+                let y = 60;
+
+                function addSection(title, items) {
+                    doc.setFontSize(11); doc.setTextColor(0, 80, 180);
+                    doc.text(title, 20, y); y += 7;
+                    doc.setFontSize(9); doc.setTextColor(60, 60, 60);
+                    items.forEach(function(item) { doc.text(item[0] + ' : ' + item[1], 25, y); y += 5.5; });
+                    y += 3;
+                }
+
+                if (toolName === 'RF Calculator') {
+                    var obs = document.getElementById('rf-obstacle');
+                    addSection('Parametres', [
+                        ['Frequence', (document.getElementById('rf-freq').selectedOptions[0] || {}).text || ''],
+                        ['Distance', document.getElementById('rf-dist-val').textContent],
+                        ['TX Power', document.getElementById('rf-txpower').value + ' dBm'],
+                        ['Gain TX', document.getElementById('rf-txgain').value + ' dBi'],
+                        ['Obstacle', (obs.selectedOptions[0] || {}).text || ''],
+                        ['Nb obstacles', (document.getElementById('rf-obstacle-count') || {}).value || '1'],
+                        ['Noise Floor', (document.getElementById('rf-noise-floor') || {}).value + ' dBm'],
+                        ['Largeur canal', ((document.getElementById('rf-channel-width') || {}).selectedOptions || [{}])[0].text || '80 MHz']
+                    ]);
+                    addSection('Resultats', [
+                        ['FSPL total', document.getElementById('rf-fspl').textContent],
+                        ['RSSI estime', document.getElementById('rf-received').textContent],
+                        ['Qualite', document.getElementById('rf-quality').textContent],
+                        ['SNR', document.getElementById('rf-snr').textContent],
+                        ['MCS / Debit', document.getElementById('rf-mcs').textContent]
+                    ]);
+                } else if (toolName === 'CCI Checker') {
+                    addSection('Parametres', [
+                        ['Bande', (document.getElementById('lab-cci-band').selectedOptions[0] || {}).text || ''],
+                        ['Nombre AP', document.getElementById('lab-cci-aps').value],
+                        ['Largeur canal', (document.getElementById('lab-cci-width').selectedOptions[0] || {}).text || ''],
+                        ['Surface', (document.getElementById('lab-cci-surface') || {}).value + ' m2'],
+                        ['Clients cibles', (document.getElementById('lab-cci-clients') || {}).value]
+                    ]);
+                    addSection('Resultats', [
+                        ['Canaux disponibles', document.getElementById('cci-channels').textContent],
+                        ['AP par canal', document.getElementById('cci-ratio').textContent],
+                        ['Score CCI', document.getElementById('cci-score').textContent.replace(/\s+/g, ' ')],
+                        ['Densite AP', document.getElementById('cci-density').textContent],
+                        ['Clients/AP', document.getElementById('cci-clients-per-ap').textContent],
+                        ['Airtime estime', (document.getElementById('cci-airtime') || {}).textContent || '—']
+                    ]);
+                    var recsText = document.getElementById('cci-recs').textContent.trim();
+                    if (recsText) { addSection('Recommandations', recsText.split('\n').filter(Boolean).map(function(r) { return ['', r.trim()]; })); }
+                } else if (toolName === 'Subnet Calculator') {
+                    var resultEl = document.getElementById('subnet-result');
+                    if (resultEl && !resultEl.classList.contains('hidden')) {
+                        var spans = resultEl.querySelectorAll('span');
+                        var items = [];
+                        for (var i = 0; i < spans.length - 1; i += 2) {
+                            items.push([spans[i].textContent, spans[i+1].textContent]);
+                        }
+                        addSection('Resultat', items);
+                    }
+                }
+
+                // Disclaimer
+                y += 8;
+                doc.setFontSize(8); doc.setTextColor(180, 140, 0);
+                doc.text('Simulation theorique a valider par mesure terrain.', 20, y);
+                y += 5;
+                doc.setTextColor(120, 120, 120);
+                doc.text('Genere par ORNET Lab — or-net.com', 20, y);
+
+                doc.save('ORNET_' + toolName.replace(/\s/g, '_') + '_' + new Date().toISOString().slice(0,10) + '.pdf');
+            };
+
+            // === LAB SAVE / LOAD SIMULATION (LocalStorage) ===
+            window.saveSimulation = function(toolName) {
+                var key = 'ornet_lab_' + toolName.replace(/\s/g, '_');
+                var saved = JSON.parse(localStorage.getItem(key) || '[]');
+                var data = { date: new Date().toISOString(), name: toolName };
+
+                if (toolName === 'RF Calculator') {
+                    data.params = {
+                        freq: document.getElementById('rf-freq').value,
+                        distance: document.getElementById('rf-distance').value,
+                        txpower: document.getElementById('rf-txpower').value,
+                        txgain: document.getElementById('rf-txgain').value,
+                        obstacle: document.getElementById('rf-obstacle').value,
+                        obstacleCount: (document.getElementById('rf-obstacle-count') || {}).value || '1',
+                        noiseFloor: (document.getElementById('rf-noise-floor') || {}).value || '-85',
+                        channelWidth: (document.getElementById('rf-channel-width') || {}).value || '80'
+                    };
+                } else if (toolName === 'CCI Checker') {
+                    data.params = {
+                        band: document.getElementById('lab-cci-band').value,
+                        aps: document.getElementById('lab-cci-aps').value,
+                        width: document.getElementById('lab-cci-width').value,
+                        surface: (document.getElementById('lab-cci-surface') || {}).value || '500',
+                        clients: (document.getElementById('lab-cci-clients') || {}).value || '100'
+                    };
+                } else if (toolName === 'Subnet Calculator') {
+                    data.params = { input: document.getElementById('subnet-input').value };
+                }
+
+                saved.unshift(data);
+                if (saved.length > 5) saved.length = 5;
+                localStorage.setItem(key, JSON.stringify(saved));
+
+                // Visual feedback
+                var btn = event.target.closest('button');
+                if (btn) {
+                    var orig = btn.textContent;
+                    btn.textContent = '\u2713 Sauvegardé !';
+                    btn.classList.add('border-accent-green/50', 'text-accent-green');
+                    setTimeout(function() { btn.textContent = orig; btn.classList.remove('border-accent-green/50', 'text-accent-green'); }, 1500);
+                }
+            };
+
+            window.loadSimulation = function(toolName, index) {
+                var key = 'ornet_lab_' + toolName.replace(/\s/g, '_');
+                var saved = JSON.parse(localStorage.getItem(key) || '[]');
+                if (!saved[index]) return;
+                var p = saved[index].params;
+
+                if (toolName === 'RF Calculator' && p) {
+                    document.getElementById('rf-freq').value = p.freq;
+                    document.getElementById('rf-distance').value = p.distance;
+                    document.getElementById('rf-txpower').value = p.txpower;
+                    document.getElementById('rf-txgain').value = p.txgain;
+                    document.getElementById('rf-obstacle').value = p.obstacle;
+                    if (document.getElementById('rf-obstacle-count')) document.getElementById('rf-obstacle-count').value = p.obstacleCount || '1';
+                    if (document.getElementById('rf-noise-floor')) document.getElementById('rf-noise-floor').value = p.noiseFloor || '-85';
+                    if (document.getElementById('rf-channel-width')) document.getElementById('rf-channel-width').value = p.channelWidth || '80';
+                    document.getElementById('rf-freq').dispatchEvent(new Event('input'));
+                } else if (toolName === 'CCI Checker' && p) {
+                    document.getElementById('lab-cci-band').value = p.band;
+                    document.getElementById('lab-cci-aps').value = p.aps;
+                    document.getElementById('lab-cci-width').value = p.width;
+                    if (document.getElementById('lab-cci-surface')) document.getElementById('lab-cci-surface').value = p.surface || '500';
+                    if (document.getElementById('lab-cci-clients')) document.getElementById('lab-cci-clients').value = p.clients || '100';
+                    document.getElementById('lab-cci-band').dispatchEvent(new Event('input'));
+                } else if (toolName === 'Subnet Calculator' && p) {
+                    document.getElementById('subnet-input').value = p.input;
+                    window.calcSubnet();
+                }
+            };
+
             // === LAB CCI CHECKER — Version Pro ===
             (function() {
                 const bandSel = document.getElementById('lab-cci-band');
@@ -5123,6 +5300,26 @@
                     densityEl.textContent = apDensity.toFixed(1) + ' AP / 1000 m²';
                     cpaEl.textContent = clientsPerAp + ' clients/AP';
 
+                    // Airtime estimation
+                    const avgTrafficMbps = 2;
+                    const channelCapacity = { 20: 100, 40: 200, 80: 400, 160: 800 };
+                    const capacity = channelCapacity[width] || 400;
+                    const airtimeEst = Math.min(100, Math.round((clientsPerAp * avgTrafficMbps) / capacity * 100));
+                    const airtimeEl = document.getElementById('cci-airtime');
+                    if (airtimeEl) {
+                        airtimeEl.textContent = airtimeEst + ' %';
+                        airtimeEl.style.color = airtimeEst > 80 ? '#EF4444' : (airtimeEst > 50 ? '#FFB800' : '#00C853');
+                    }
+
+                    // Clients/AP threshold warning
+                    const clientsWarn = document.getElementById('cci-clients-warn');
+                    if (clientsWarn) {
+                        if (clientsPerAp > 25) {
+                            clientsWarn.textContent = '\u26A0 Seuil recommandé : 25 clients/AP en haute densité';
+                            clientsWarn.classList.remove('hidden');
+                        } else { clientsWarn.classList.add('hidden'); }
+                    }
+
                     // Score CCI 0-100 (0=perfect, 100=worst)
                     let score = Math.min(100, Math.round(ratio * 33));
                     if (width >= 80) score = Math.min(100, score + 15);
@@ -5145,7 +5342,8 @@
                     if (band === '2.4' && numAPs > 3) recs.push('→ Migrer vers 5 ou 6 GHz (3 canaux insuffisants)');
                     if (ratio > 2) recs.push('→ Réduire la puissance TX pour limiter la couverture par cellule');
                     if (ratio > 3) recs.push('→ Revoir le design : trop d\'AP pour cette bande/largeur');
-                    if (clientsPerAp > 30) recs.push('→ Densité clients élevée — envisager des AP supplémentaires');
+                    if (clientsPerAp > 25) recs.push('→ Plus de 25 clients/AP — seuil critique en haute densité');
+                    if (airtimeEst > 70) recs.push('→ Airtime > 70 % — risque de saturation canal, réduire les clients/AP');
                     if (band !== '6' && ratio > 1.5) recs.push('→ Wi-Fi 6E (6 GHz) offrirait ' + channelMap['6'][width] + ' canaux en ' + width + ' MHz');
                     const optWidth = ratio > 1 ? 20 : width;
                     if (optWidth !== width) recs.push('→ Largeur optimale recommandée : ' + optWidth + ' MHz');
@@ -5215,8 +5413,20 @@
 
                     // Wi-Fi capacity estimation
                     const wifiPerSSID = Math.min(hosts - 3, 200); // -3 for GW, DHCP, buffer
-                    const recVLAN = hosts > 500 ? 'Trop large — segmenter en /24 ou /25' : (hosts > 250 ? 'Segmentation recommandée (/25 ou /26)' : 'OK pour VLAN Wi-Fi');
-                    const recColor = hosts > 500 ? 'text-red-400' : (hosts > 250 ? 'text-yellow-400' : 'text-green-400');
+                    let recVLAN, recColor;
+                    if (cidr >= 24 && hosts > 200) {
+                        recVLAN = '\u26A0 /24 avec >200 clients Wi-Fi : risque broadcast storm. Segmenter en /25 minimum.';
+                        recColor = 'text-red-400';
+                    } else if (hosts > 500) {
+                        recVLAN = 'Trop large — segmenter en /24 ou /25';
+                        recColor = 'text-red-400';
+                    } else if (hosts > 250) {
+                        recVLAN = 'Segmentation recommandée (/25 ou /26)';
+                        recColor = 'text-yellow-400';
+                    } else {
+                        recVLAN = 'OK pour VLAN Wi-Fi';
+                        recColor = 'text-green-400';
+                    }
 
                     lastSubnetData = {
                         input: input, network: i2ip(network) + '/' + cidr,
@@ -5242,6 +5452,7 @@
                         '<p class="text-[10px] text-gray-500 uppercase font-semibold">Capacité Wi-Fi (VLAN)</p>' +
                         '<p class="text-xs text-gray-300">Max clients/SSID : <strong class="text-accent-cyan">' + wifiPerSSID + '</strong></p>' +
                         '<p class="text-xs ' + recColor + '">' + recVLAN + '</p>' +
+                        '<p class="text-xs text-gray-500 mt-1">Bonne pratique : VLAN Wi-Fi dédié, isolé du VLAN data filaire.</p>' +
                         '</div>';
                     resultDiv.classList.remove('hidden');
                 };
@@ -5525,7 +5736,7 @@
                 setTimeout(drawCCI, 300);
             }
 
-        // ========== RF Calculator — Version Avancée ==========
+        // ========== RF Calculator — Version Avancée (Cabinet) ==========
         (function() {
             const rfFreq = document.getElementById('rf-freq');
             const rfDist = document.getElementById('rf-distance');
@@ -5533,6 +5744,9 @@
             const rfTx = document.getElementById('rf-txpower');
             const rfGain = document.getElementById('rf-txgain');
             const rfObstacle = document.getElementById('rf-obstacle');
+            const rfObstCount = document.getElementById('rf-obstacle-count');
+            const rfNoiseFloor = document.getElementById('rf-noise-floor');
+            const rfChannelWidth = document.getElementById('rf-channel-width');
             const rfFspl = document.getElementById('rf-fspl');
             const rfReceived = document.getElementById('rf-received');
             const rfQuality = document.getElementById('rf-quality');
@@ -5540,32 +5754,28 @@
             const rfMcs = document.getElementById('rf-mcs');
             const rfFill = document.getElementById('rf-fill');
             const rfChart = document.getElementById('rf-chart');
+            const rfRoamWarn = document.getElementById('rf-roaming-warn');
+            const rfSnrWarn = document.getElementById('rf-snr-warn');
             if (!rfFreq) return;
 
-            const NOISE_FLOOR = -95; // dBm typical Wi-Fi noise floor
+            function getNoiseFloor() { return rfNoiseFloor ? parseFloat(rfNoiseFloor.value) || -85 : -85; }
 
-            // MCS lookup table (Wi-Fi 6, 80 MHz, 1 SS) — SNR thresholds
-            const mcsTable = [
-                { mcs: 0, snr: 5,  rate: '36 Mbps' },
-                { mcs: 1, snr: 8,  rate: '72 Mbps' },
-                { mcs: 2, snr: 11, rate: '108 Mbps' },
-                { mcs: 3, snr: 14, rate: '144 Mbps' },
-                { mcs: 4, snr: 18, rate: '216 Mbps' },
-                { mcs: 5, snr: 22, rate: '288 Mbps' },
-                { mcs: 6, snr: 25, rate: '324 Mbps' },
-                { mcs: 7, snr: 28, rate: '360 Mbps' },
-                { mcs: 8, snr: 32, rate: '432 Mbps' },
-                { mcs: 9, snr: 35, rate: '480 Mbps' },
-                { mcs: 10, snr: 38, rate: '540 Mbps' },
-                { mcs: 11, snr: 41, rate: '600 Mbps' }
-            ];
+            // MCS rates by channel width (Wi-Fi 6, 1 SS) in Mbps
+            const mcsRates = {
+                20:  [8, 17, 25, 33, 50, 67, 75, 83, 100, 111, 125, 139],
+                40:  [17, 34, 50, 67, 100, 133, 150, 167, 200, 222, 250, 278],
+                80:  [36, 72, 108, 144, 216, 288, 324, 360, 432, 480, 540, 600],
+                160: [72, 144, 216, 289, 433, 578, 650, 722, 867, 963, 1083, 1201]
+            };
+            const mcsSNR = [5, 8, 11, 14, 18, 22, 25, 28, 32, 35, 38, 41];
 
             function getMCS(snr) {
-                let best = null;
-                for (let i = mcsTable.length - 1; i >= 0; i--) {
-                    if (snr >= mcsTable[i].snr) { best = mcsTable[i]; break; }
+                const width = rfChannelWidth ? parseInt(rfChannelWidth.value) || 80 : 80;
+                const rates = mcsRates[width] || mcsRates[80];
+                for (let i = mcsSNR.length - 1; i >= 0; i--) {
+                    if (snr >= mcsSNR[i]) return { mcs: i, snr: mcsSNR[i], rate: rates[i] + ' Mbps' };
                 }
-                return best;
+                return null;
             }
 
             function calcRF() {
@@ -5573,20 +5783,21 @@
                 const d = parseFloat(rfDist.value);
                 const tx = parseFloat(rfTx.value);
                 const gain = parseFloat(rfGain.value);
-                const obstacleAtt = parseFloat(rfObstacle.value) || 0;
+                const obstSingle = parseFloat(rfObstacle.value) || 0;
+                const obstCount = rfObstCount ? parseInt(rfObstCount.value) || 1 : 1;
+                const obstacleAtt = obstSingle * obstCount;
+                const noiseFloor = getNoiseFloor();
                 rfDistVal.textContent = d + ' m';
 
-                // FSPL = 20·log₁₀(d) + 20·log₁₀(f) − 27.55
                 const fspl = 20 * Math.log10(d) + 20 * Math.log10(f) - 27.55;
                 const totalLoss = fspl + obstacleAtt;
                 const received = tx + gain - totalLoss;
-                const snr = received - NOISE_FLOOR;
+                const snr = received - noiseFloor;
 
                 rfFspl.textContent = totalLoss.toFixed(1) + ' dB';
                 rfReceived.textContent = received.toFixed(1) + ' dBm';
                 rfSnr.textContent = snr.toFixed(0) + ' dB';
 
-                // MCS lookup
                 const mcsInfo = getMCS(snr);
                 if (mcsInfo) {
                     rfMcs.textContent = 'MCS ' + mcsInfo.mcs + ' — ' + mcsInfo.rate;
@@ -5596,7 +5807,6 @@
                     rfMcs.style.color = '#EF4444';
                 }
 
-                // Quality assessment
                 let quality = '', color = '', barW = 0;
                 if (received > -50) { quality = 'Excellent'; color = '#00C853'; barW = 100; }
                 else if (received > -60) { quality = 'Très bon'; color = '#00C853'; barW = 83; }
@@ -5608,7 +5818,21 @@
                 rfQuality.style.color = color;
                 if (rfFill) { rfFill.style.width = barW + '%'; rfFill.style.backgroundColor = color; }
 
-                // === RSSI vs Distance Canvas Chart ===
+                // Roaming warning
+                if (rfRoamWarn) {
+                    if (received < -67) {
+                        rfRoamWarn.textContent = '\u26A0 Roaming non optimal — RSSI < -67 dBm. Les clients risquent de rester accrochés à un AP lointain.';
+                        rfRoamWarn.classList.remove('hidden');
+                    } else { rfRoamWarn.classList.add('hidden'); }
+                }
+                // SNR instability warning
+                if (rfSnrWarn) {
+                    if (snr < 25) {
+                        rfSnrWarn.textContent = '\u26A0 Liaison instable — SNR < 25 dB. Débit limité, retransmissions probables.';
+                        rfSnrWarn.classList.remove('hidden');
+                    } else { rfSnrWarn.classList.add('hidden'); }
+                }
+
                 drawRFChart(f, tx, gain, obstacleAtt);
             }
 
@@ -5624,13 +5848,10 @@
                 ctx.clearRect(0, 0, W, H);
 
                 const padL = 38, padR = 10, padT = 8, padB = 20;
-                const plotW = W - padL - padR, plotH = H - padT - padB;
-
-                // RSSI range: -30 to -100 dBm
+                const plotH = H - padT - padB;
                 const rssiMin = -100, rssiMax = -30;
                 const distMax = 100;
 
-                // Grid
                 ctx.strokeStyle = 'rgba(255,255,255,0.06)';
                 ctx.lineWidth = 0.5;
                 [-40, -50, -60, -70, -80, -90].forEach(db => {
@@ -5638,7 +5859,6 @@
                     ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
                 });
 
-                // Y-axis labels
                 ctx.fillStyle = '#6b7280';
                 ctx.font = '8px Inter, sans-serif';
                 ctx.textAlign = 'right';
@@ -5647,35 +5867,22 @@
                     ctx.fillText(db + '', padL - 3, y + 3);
                 });
 
-                // X-axis labels
                 ctx.textAlign = 'center';
                 [0, 25, 50, 75, 100].forEach(d => {
-                    const x = padL + (d / distMax) * plotW;
+                    const x = padL + (d / distMax) * (W - padL - padR);
                     ctx.fillText(d + 'm', x, H - 3);
                 });
 
-                // Threshold zones (background)
-                const thresholds = [
-                    { db: -67, color: 'rgba(0,200,83,0.06)', label: 'VoIP' },
-                    { db: -72, color: 'rgba(0,212,255,0.05)' },
-                    { db: -80, color: 'rgba(255,184,0,0.04)' }
-                ];
-                thresholds.forEach(t => {
+                // Threshold lines
+                [{ db: -67, c: 'rgba(0,200,83,0.25)', l: 'VoIP' }, { db: -72, c: 'rgba(255,184,0,0.2)' }, { db: -80, c: 'rgba(239,68,68,0.2)' }].forEach(t => {
                     const y = padT + (rssiMax - t.db) / (rssiMax - rssiMin) * plotH;
-                    ctx.strokeStyle = t.db === -67 ? 'rgba(0,200,83,0.25)' : (t.db === -80 ? 'rgba(239,68,68,0.2)' : 'rgba(255,184,0,0.2)');
-                    ctx.lineWidth = 0.5;
-                    ctx.setLineDash([4, 4]);
+                    ctx.strokeStyle = t.c; ctx.lineWidth = 0.5; ctx.setLineDash([4, 4]);
                     ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
                     ctx.setLineDash([]);
-                    if (t.label) {
-                        ctx.fillStyle = 'rgba(0,200,83,0.5)';
-                        ctx.font = '7px Inter, sans-serif';
-                        ctx.textAlign = 'left';
-                        ctx.fillText(t.label, W - padR - 22, y - 2);
-                    }
+                    if (t.l) { ctx.fillStyle = 'rgba(0,200,83,0.5)'; ctx.font = '7px Inter, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(t.l, W - padR - 22, y - 2); }
                 });
 
-                // RSSI curve
+                const plotW = W - padL - padR;
                 const points = [];
                 for (let d = 1; d <= distMax; d++) {
                     const fspl = 20 * Math.log10(d) + 20 * Math.log10(freq) - 27.55;
@@ -5683,10 +5890,9 @@
                     const x = padL + (d / distMax) * plotW;
                     const clampRssi = Math.max(rssiMin, Math.min(rssiMax, rssi));
                     const y = padT + (rssiMax - clampRssi) / (rssiMax - rssiMin) * plotH;
-                    points.push({ x, y, rssi });
+                    points.push({ x, y });
                 }
 
-                // Gradient fill under curve
                 const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
                 grad.addColorStop(0, 'rgba(0,212,255,0.15)');
                 grad.addColorStop(1, 'rgba(0,212,255,0.01)');
@@ -5698,33 +5904,28 @@
                 ctx.fillStyle = grad;
                 ctx.fill();
 
-                // Line
                 ctx.beginPath();
                 points.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
                 ctx.strokeStyle = '#00D4FF';
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
 
-                // Current distance indicator
                 const curDist = parseFloat(rfDist.value);
                 const cFspl = 20 * Math.log10(curDist) + 20 * Math.log10(freq) - 27.55;
                 const cRssi = Math.max(rssiMin, Math.min(rssiMax, txPow + gainDb - cFspl - obstDb));
                 const cx = padL + (curDist / distMax) * plotW;
                 const cy = padT + (rssiMax - cRssi) / (rssiMax - rssiMin) * plotH;
-                ctx.beginPath();
-                ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
-                ctx.fillStyle = '#00D4FF';
-                ctx.fill();
-                ctx.strokeStyle = '#050505';
-                ctx.lineWidth = 1;
-                ctx.stroke();
+                ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#00D4FF'; ctx.fill();
+                ctx.strokeStyle = '#050505'; ctx.lineWidth = 1; ctx.stroke();
             }
 
-            [rfFreq, rfDist, rfTx, rfGain, rfObstacle].forEach(el => el.addEventListener('input', calcRF));
+            [rfFreq, rfDist, rfTx, rfGain, rfObstacle, rfObstCount, rfNoiseFloor, rfChannelWidth]
+                .filter(Boolean).forEach(el => el.addEventListener('input', calcRF));
             window.addEventListener('resize', () => {
                 const f = parseFloat(rfFreq.value);
-                const obstacleAtt = parseFloat(rfObstacle.value) || 0;
-                drawRFChart(f, parseFloat(rfTx.value), parseFloat(rfGain.value), obstacleAtt);
+                const obstAtt = (parseFloat(rfObstacle.value) || 0) * (rfObstCount ? parseInt(rfObstCount.value) || 1 : 1);
+                drawRFChart(f, parseFloat(rfTx.value), parseFloat(rfGain.value), obstAtt);
             });
             calcRF();
         })();
