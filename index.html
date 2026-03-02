@@ -1529,7 +1529,10 @@
                                     <canvas id="rf-chart" class="w-full" style="height:100px;display:block"></canvas>
                                 </div>
                                 <p class="text-[10px] text-yellow-500/70 flex items-center gap-1"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4.5c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>Modèle théorique — résultats à valider par mesure terrain</p>
-                                <div class="flex gap-2 mt-3">
+                                <select id="rf-saved-select" onchange="if(this.value!=='')loadSimulation('RF Calculator',parseInt(this.value))" class="w-full bg-dark-800 border border-white/10 text-gray-500 text-xs rounded-lg px-3 py-1.5 mt-3 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    <option value="">— Simulations sauvegardées —</option>
+                                </select>
+                                <div class="flex gap-2 mt-1.5">
                                     <button onclick="exportLabPDF('RF Calculator')" class="flex-1 py-2 text-xs font-medium text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors">Export rapport technique</button>
                                     <button onclick="saveSimulation('RF Calculator')" class="px-3 py-2 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-green/30 hover:text-accent-green transition-colors">Sauvegarder</button>
                                 </div>
@@ -1600,7 +1603,10 @@
                                     <h5 class="text-[10px] text-gray-500 uppercase font-semibold mb-2">Recommandations</h5>
                                     <div id="cci-recs" class="space-y-1 text-xs text-gray-400"></div>
                                 </div>
-                                <div class="flex gap-2 mt-3">
+                                <select id="cci-saved-select" onchange="if(this.value!=='')loadSimulation('CCI Checker',parseInt(this.value))" class="w-full bg-dark-800 border border-white/10 text-gray-500 text-xs rounded-lg px-3 py-1.5 mt-3 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    <option value="">— Simulations sauvegardées —</option>
+                                </select>
+                                <div class="flex gap-2 mt-1.5">
                                     <button onclick="exportLabPDF('CCI Checker')" class="flex-1 py-2 text-xs font-medium text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors">Export rapport technique</button>
                                     <button onclick="saveSimulation('CCI Checker')" class="px-3 py-2 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-green/30 hover:text-accent-green transition-colors">Sauvegarder</button>
                                 </div>
@@ -1628,7 +1634,10 @@
                                     <button onclick="exportSubnetJSON()" class="px-3 py-2 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors" title="Copier JSON">📋 JSON</button>
                                 </div>
                                 <div id="subnet-result" class="bg-dark-800/60 rounded-lg p-4 border border-white/5 text-xs space-y-2 font-mono hidden"></div>
-                                <div class="flex gap-2 mt-2">
+                                <select id="subnet-saved-select" onchange="if(this.value!=='')loadSimulation('Subnet Calculator',parseInt(this.value))" class="w-full bg-dark-800 border border-white/10 text-gray-500 text-xs rounded-lg px-3 py-1.5 mt-2 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    <option value="">— Simulations sauvegardées —</option>
+                                </select>
+                                <div class="flex gap-2 mt-1.5">
                                     <button onclick="exportLabPDF('Subnet Calculator')" class="flex-1 py-1.5 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors">Export PDF</button>
                                     <button onclick="saveSimulation('Subnet Calculator')" class="px-3 py-1.5 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-green/30 hover:text-accent-green transition-colors">Sauvegarder</button>
                                 </div>
@@ -3353,7 +3362,7 @@
                                         <div>
                                             <p class="text-sm font-medium text-white">Transfert de compétences</p>
                                             <p class="text-xs text-gray-500">Formation des équipes RUN au management
-                                                quotidien de la plateforme</p>
+                                                quotidien de l'infrastructure réseau</p>
                                         </div>
                                     </div>
                                 </div>
@@ -3955,7 +3964,7 @@
                                     </svg>
                                 </div>
                                 <h3 class="text-lg font-bold text-white mb-2">🛠 Engineering Lab</h3>
-                                <p class="text-sm text-gray-400 mb-4">Outils internes développés pour fiabiliser et industrialiser nos missions d'ingénierie.</p>
+                                <p class="text-sm text-gray-400 mb-4">Outils d'ingénierie développés en interne. Aide au pré-diagnostic et à la conception.</p>
                                 <a href="#" data-view="accueil" data-scroll="lab-section"
                                     class="inline-flex items-center gap-2 text-accent-cyan text-sm font-semibold hover:underline transition-colors"
                                     onclick="document.getElementById('lab-section')?.scrollIntoView({behavior:'smooth'})">
@@ -5256,6 +5265,45 @@
                     document.getElementById('subnet-input').value = p.input;
                     window.calcSubnet();
                 }
+            };
+
+            // Populate saved simulation dropdowns on load
+            function populateSavedSelects() {
+                var tools = [
+                    { name: 'RF Calculator', selectId: 'rf-saved-select' },
+                    { name: 'CCI Checker', selectId: 'cci-saved-select' },
+                    { name: 'Subnet Calculator', selectId: 'subnet-saved-select' }
+                ];
+                tools.forEach(function(tool) {
+                    var sel = document.getElementById(tool.selectId);
+                    if (!sel) return;
+                    var key = 'ornet_lab_' + tool.name.replace(/\s/g, '_');
+                    var saved = JSON.parse(localStorage.getItem(key) || '[]');
+                    // Clear existing options except first
+                    while (sel.options.length > 1) sel.remove(1);
+                    saved.forEach(function(item, i) {
+                        var d = new Date(item.date);
+                        var label = d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+                        if (item.params) {
+                            if (tool.name === 'RF Calculator') label += ' — ' + (item.params.distance || '') + 'm';
+                            else if (tool.name === 'CCI Checker') label += ' — ' + (item.params.aps || '') + ' AP';
+                            else if (tool.name === 'Subnet Calculator') label += ' — ' + (item.params.input || '');
+                        }
+                        var opt = document.createElement('option');
+                        opt.value = i;
+                        opt.textContent = label;
+                        sel.appendChild(opt);
+                    });
+                    sel.style.display = saved.length > 0 ? '' : 'none';
+                });
+            }
+            populateSavedSelects();
+
+            // Refresh dropdowns after save
+            var origSave = window.saveSimulation;
+            window.saveSimulation = function(toolName) {
+                origSave(toolName);
+                setTimeout(populateSavedSelects, 100);
             };
 
             // === LAB CCI CHECKER — Version Pro ===
