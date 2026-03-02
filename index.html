@@ -681,7 +681,7 @@
                     <div class="max-w-3xl">
                         <h1
                             class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.08] tracking-tight mb-6 fade-in text-balance">
-                            Ingénierie Wi-Fi & NAC<br><span class="text-gradient-blue">De l'étude RF à la micro-segmentation Zero Trust.</span>
+                            Ingénierie Wi-Fi & NAC<br><span class="text-gradient-blue">Performance mesurée. Sécurité maîtrisée.</span>
                         </h1>
                         <p
                             class="text-xl sm:text-2xl text-gray-300 font-medium leading-snug mb-4 max-w-2xl fade-in text-balance">
@@ -689,7 +689,7 @@
                                 class="text-gradient-green">Résultats mesurables en production.</span>
                         </p>
                         <p class="text-base text-gray-500 leading-relaxed mb-10 max-w-xl fade-in text-balance">
-                            Cabinet indépendant d'ingénierie réseau intervenant sur des environnements critiques.
+                            Ingénierie réseau orientée production. Architecture durable. Cabinet indépendant.
                         </p>
                         <!-- Micro-preuves -->
                         <div class="flex flex-wrap items-center gap-4 mb-10 fade-in">
@@ -855,8 +855,6 @@
                                     <span class="text-xs text-gray-500">Fondateur ORNET · Ingénieur Réseau Senior</span>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
-                                    <span><strong class="text-white">150+</strong> sites audités</span>
-                                    <span><strong class="text-white">12+</strong> ans d'expertise</span>
                                     <span><strong class="text-white">100%</strong> indépendant</span>
                                     <span class="text-gray-600">CWNE · CCIE Wireless · ECSE · ACMP</span>
                                 </div>
@@ -1451,22 +1449,22 @@
                             <span class="w-8 h-px bg-accent-cyan"></span><span>Lab ORNET</span>
                         </div>
                         <h2 class="text-3xl font-bold mb-4">Outils d'ingénierie réseau</h2>
-                        <p class="text-gray-400">Développés en interne pour fiabiliser et industrialiser nos missions terrain.</p>
+                        <p class="text-gray-400">Outils développés en interne pour fiabiliser et industrialiser nos missions terrain. Utilisés sur des environnements critiques multi-sites.</p>
                     </div>
 
-                    <!-- RF Calculator — Outil actif -->
+                    <!-- ═══ RF CALCULATOR — Version avancée ═══ -->
                     <div class="glass-card rounded-2xl p-6 md:p-8 mb-8 fade-in">
                         <div class="flex items-center gap-3 mb-6">
                             <div class="w-10 h-10 gradient-blue rounded-xl flex items-center justify-center">
                                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                             </div>
                             <div>
-                                <h3 class="font-semibold text-white">RF Calculator — Free Space Path Loss</h3>
-                                <p class="text-xs text-gray-500">Calcul FSPL, budget de liaison et portée estimée par bande.</p>
+                                <h3 class="font-semibold text-white">RF Calculator — Budget de liaison avancé</h3>
+                                <p class="text-xs text-gray-500">FSPL + atténuation obstacles, RSSI, SNR, MCS estimé, courbe distance.</p>
                             </div>
                         </div>
                         <div class="grid md:grid-cols-2 gap-6">
-                            <div class="space-y-4">
+                            <div class="space-y-3">
                                 <div>
                                     <label class="block text-xs text-gray-400 mb-1.5 font-medium">Fréquence</label>
                                     <select id="rf-freq" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan transition-colors">
@@ -1483,53 +1481,65 @@
                                     <input type="range" id="rf-distance" min="1" max="100" value="20" class="w-full accent-accent-cyan">
                                     <div class="flex justify-between text-xs text-gray-600 mt-1"><span>1 m</span><span id="rf-dist-val" class="text-accent-cyan font-semibold">20 m</span><span>100 m</span></div>
                                 </div>
-                                <div>
-                                    <label class="block text-xs text-gray-400 mb-1.5 font-medium">Puissance TX (dBm)</label>
-                                    <input type="number" id="rf-txpower" value="20" min="0" max="30" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan transition-colors">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1.5 font-medium">TX Power (dBm)</label>
+                                        <input type="number" id="rf-txpower" value="20" min="0" max="30" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1.5 font-medium">Gain TX (dBi)</label>
+                                        <input type="number" id="rf-txgain" value="3" min="0" max="15" step="0.5" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    </div>
                                 </div>
                                 <div>
-                                    <label class="block text-xs text-gray-400 mb-1.5 font-medium">Gain antenne TX (dBi)</label>
-                                    <input type="number" id="rf-txgain" value="3" min="0" max="15" step="0.5" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    <label class="block text-xs text-gray-400 mb-1.5 font-medium">Obstacle traversé</label>
+                                    <select id="rf-obstacle" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan transition-colors">
+                                        <option value="0">Espace libre (0 dB)</option>
+                                        <option value="3">Cloison légère / placo (3 dB)</option>
+                                        <option value="6">Cloison épaisse / brique (6 dB)</option>
+                                        <option value="4">Verre simple (4 dB)</option>
+                                        <option value="8">Verre blindé / teinté (8 dB)</option>
+                                        <option value="12" selected>Béton armé (12 dB)</option>
+                                        <option value="18">Béton épais / cage ascenseur (18 dB)</option>
+                                        <option value="25">Rack métallique / cloison métal (25 dB)</option>
+                                    </select>
                                 </div>
                             </div>
-                            <div class="bg-dark-800/60 rounded-xl p-5 border border-white/5">
-                                <h4 class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-4">Résultats</h4>
-                                <div class="space-y-4">
-                                    <div class="flex justify-between items-baseline">
-                                        <span class="text-sm text-gray-400">FSPL</span>
-                                        <span id="rf-fspl" class="text-2xl font-bold text-white">—</span>
-                                    </div>
-                                    <div class="flex justify-between items-baseline">
-                                        <span class="text-sm text-gray-400">Signal reçu (estimé)</span>
-                                        <span id="rf-received" class="text-lg font-semibold text-accent-cyan">—</span>
-                                    </div>
-                                    <div class="flex justify-between items-baseline">
-                                        <span class="text-sm text-gray-400">Qualité signal</span>
-                                        <span id="rf-quality" class="text-sm font-medium">—</span>
-                                    </div>
-                                    <div id="rf-bar" class="w-full h-2 bg-dark-700 rounded-full overflow-hidden"><div id="rf-fill" class="h-full rounded-full transition-all duration-500" style="width:0"></div></div>
-                                    <div class="border-t border-white/5 pt-3 mt-3">
-                                        <p class="text-xs text-gray-600">FSPL = 20·log₁₀(d) + 20·log₁₀(f) − 27.55</p>
-                                        <p class="text-xs text-gray-600 mt-1">Calcul en espace libre — sans obstacles ni atténuation matériaux.</p>
+                            <div class="space-y-4">
+                                <div class="bg-dark-800/60 rounded-xl p-5 border border-white/5">
+                                    <h4 class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-3">Résultats</h4>
+                                    <div class="space-y-2.5">
+                                        <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">FSPL</span><span id="rf-fspl" class="text-lg font-bold text-white">—</span></div>
+                                        <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">RSSI estimé</span><span id="rf-received" class="text-lg font-semibold text-accent-cyan">—</span></div>
+                                        <div id="rf-bar" class="w-full h-1.5 bg-dark-700 rounded-full overflow-hidden"><div id="rf-fill" class="h-full rounded-full transition-all duration-500" style="width:0"></div></div>
+                                        <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">Qualité</span><span id="rf-quality" class="text-sm font-medium">—</span></div>
+                                        <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">SNR estimé</span><span id="rf-snr" class="text-sm font-semibold text-white">—</span></div>
+                                        <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">MCS / Débit approx.</span><span id="rf-mcs" class="text-sm font-semibold text-accent-green">—</span></div>
                                     </div>
                                 </div>
+                                <!-- RSSI vs Distance mini-chart -->
+                                <div class="bg-dark-800/60 rounded-xl p-4 border border-white/5">
+                                    <h4 class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-2">RSSI vs Distance</h4>
+                                    <canvas id="rf-chart" class="w-full" style="height:100px;display:block"></canvas>
+                                </div>
+                                <p class="text-[10px] text-yellow-500/70 flex items-center gap-1"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4.5c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>Modèle théorique — résultats à valider par mesure terrain</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- CCI Checker -->
+                    <!-- ═══ CCI CHECKER — Version pro ═══ -->
                     <div class="glass-card rounded-2xl p-6 md:p-8 mb-8 fade-in">
                         <div class="flex items-center gap-3 mb-6">
                             <div class="w-10 h-10 gradient-blue rounded-xl flex items-center justify-center">
                                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.858 15.355-5.858 21.213 0"/></svg>
                             </div>
                             <div>
-                                <h3 class="font-semibold text-white">CCI Checker — Co-Channel Interference</h3>
-                                <p class="text-xs text-gray-500">Évaluez le risque d'interférence co-canal selon votre densité AP.</p>
+                                <h3 class="font-semibold text-white">CCI Checker — Analyse interférence co-canal</h3>
+                                <p class="text-xs text-gray-500">Score CCI, densité AP/m², recommandations optimisation canal.</p>
                             </div>
                         </div>
                         <div class="grid md:grid-cols-2 gap-6">
-                            <div class="space-y-4">
+                            <div class="space-y-3">
                                 <div>
                                     <label class="block text-xs text-gray-400 mb-1.5 font-medium">Bande</label>
                                     <select id="lab-cci-band" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan transition-colors">
@@ -1546,36 +1556,43 @@
                                 <div>
                                     <label class="block text-xs text-gray-400 mb-1.5 font-medium">Largeur canal</label>
                                     <select id="lab-cci-width" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan transition-colors">
-                                        <option value="20">20 MHz (recommandé haute densité)</option>
+                                        <option value="20">20 MHz (recommandé HD)</option>
                                         <option value="40" selected>40 MHz</option>
                                         <option value="80">80 MHz</option>
                                         <option value="160">160 MHz</option>
                                     </select>
                                 </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1.5 font-medium">Surface (m²)</label>
+                                        <input type="number" id="lab-cci-surface" value="500" min="10" max="100000" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1.5 font-medium">Clients cibles</label>
+                                        <input type="number" id="lab-cci-clients" value="100" min="1" max="10000" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-accent-cyan transition-colors">
+                                    </div>
+                                </div>
                             </div>
                             <div class="bg-dark-800/60 rounded-xl p-5 border border-white/5">
-                                <h4 class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-4">Analyse CCI</h4>
-                                <div class="space-y-4">
-                                    <div class="flex justify-between items-baseline">
-                                        <span class="text-sm text-gray-400">Canaux disponibles</span>
-                                        <span id="cci-channels" class="text-lg font-bold text-white">—</span>
-                                    </div>
-                                    <div class="flex justify-between items-baseline">
-                                        <span class="text-sm text-gray-400">AP par canal (moy.)</span>
-                                        <span id="cci-ratio" class="text-lg font-semibold text-accent-cyan">—</span>
-                                    </div>
-                                    <div class="flex justify-between items-center">
-                                        <span class="text-sm text-gray-400">Risque CCI</span>
-                                        <span id="cci-risk" class="text-sm font-bold px-3 py-1 rounded-full">—</span>
-                                    </div>
+                                <h4 class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-3">Analyse CCI</h4>
+                                <div class="space-y-2.5">
+                                    <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">Canaux disponibles</span><span id="cci-channels" class="text-lg font-bold text-white">—</span></div>
+                                    <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">AP par canal (moy.)</span><span id="cci-ratio" class="text-base font-semibold text-accent-cyan">—</span></div>
+                                    <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">Score CCI</span><span id="cci-score" class="text-lg font-bold text-white">— <span class="text-xs font-normal text-gray-500">/ 100</span></span></div>
                                     <div id="cci-bar" class="w-full h-2 bg-dark-700 rounded-full overflow-hidden"><div id="cci-fill" class="h-full rounded-full transition-all duration-500" style="width:0"></div></div>
-                                    <p id="cci-advice" class="text-xs text-gray-500 border-t border-white/5 pt-3 mt-2"></p>
+                                    <div class="flex justify-between items-center"><span class="text-xs text-gray-500">Risque</span><span id="cci-risk" class="text-sm font-bold px-3 py-1 rounded-full">—</span></div>
+                                    <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">Densité AP</span><span id="cci-density" class="text-xs text-gray-300">—</span></div>
+                                    <div class="flex justify-between items-baseline"><span class="text-xs text-gray-500">Clients/AP</span><span id="cci-clients-per-ap" class="text-xs text-gray-300">—</span></div>
+                                </div>
+                                <div class="border-t border-white/5 mt-3 pt-3">
+                                    <h5 class="text-[10px] text-gray-500 uppercase font-semibold mb-2">Recommandations</h5>
+                                    <div id="cci-recs" class="space-y-1 text-xs text-gray-400"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Subnet Calculator + MAC Converter side by side -->
+                    <!-- ═══ SUBNET CALCULATOR + MAC CONVERTER ═══ -->
                     <div class="grid md:grid-cols-2 gap-8 mb-8">
                         <!-- Subnet Calculator -->
                         <div class="glass-card rounded-2xl p-6 fade-in">
@@ -1585,15 +1602,16 @@
                                 </div>
                                 <div>
                                     <h3 class="font-semibold text-white text-sm">Subnet Calculator</h3>
-                                    <p class="text-xs text-gray-500">CIDR, masque, plage IP</p>
+                                    <p class="text-xs text-gray-500">CIDR, masque, plage, capacité Wi-Fi, export JSON</p>
                                 </div>
                             </div>
                             <div class="space-y-3">
-                                <input type="text" id="subnet-input" placeholder="Ex: 192.168.10.0/24" value="192.168.10.0/24"
-                                    class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-green transition-colors font-mono">
-                                <button onclick="calcSubnet()" class="w-full py-2 text-sm font-medium text-accent-green border border-accent-green/30 rounded-lg hover:bg-accent-green/10 transition-colors">Calculer</button>
-                                <div id="subnet-result" class="bg-dark-800/60 rounded-lg p-4 border border-white/5 text-xs space-y-2 font-mono hidden">
+                                <input type="text" id="subnet-input" placeholder="Ex: 192.168.10.0/24" value="192.168.10.0/24" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-green transition-colors font-mono">
+                                <div class="flex gap-2">
+                                    <button onclick="calcSubnet()" class="flex-1 py-2 text-sm font-medium text-accent-green border border-accent-green/30 rounded-lg hover:bg-accent-green/10 transition-colors">Calculer</button>
+                                    <button onclick="exportSubnetJSON()" class="px-3 py-2 text-xs text-gray-400 border border-white/10 rounded-lg hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors" title="Copier JSON">📋 JSON</button>
                                 </div>
+                                <div id="subnet-result" class="bg-dark-800/60 rounded-lg p-4 border border-white/5 text-xs space-y-2 font-mono hidden"></div>
                             </div>
                         </div>
 
@@ -1605,19 +1623,16 @@
                                 </div>
                                 <div>
                                     <h3 class="font-semibold text-white text-sm">MAC Converter</h3>
-                                    <p class="text-xs text-gray-500">Formats, OUI lookup, randomisation</p>
+                                    <p class="text-xs text-gray-500">Formats, OUI lookup, randomisation, type device</p>
                                 </div>
                             </div>
                             <div class="space-y-3">
-                                <input type="text" id="mac-input" placeholder="Ex: 00:1A:2B:3C:4D:5E" value="00:1A:2B:3C:4D:5E"
-                                    class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-green transition-colors font-mono">
-                                <button onclick="convertMAC()" class="w-full py-2 text-sm font-medium text-accent-green border border-accent-green/30 rounded-lg hover:bg-accent-green/10 transition-colors">Convertir</button>
-                                <div id="mac-result" class="bg-dark-800/60 rounded-lg p-4 border border-white/5 text-xs space-y-2 font-mono hidden">
-                                </div>
+                                <input type="text" id="mac-input" placeholder="Ex: 00:1A:2B:3C:4D:5E" value="00:1A:2B:3C:4D:5E" class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-green transition-colors font-mono">
+                                <button onclick="convertMAC()" class="w-full py-2 text-sm font-medium text-accent-green border border-accent-green/30 rounded-lg hover:bg-accent-green/10 transition-colors">Analyser</button>
+                                <div id="mac-result" class="bg-dark-800/60 rounded-lg p-4 border border-white/5 text-xs space-y-2 font-mono hidden"></div>
                             </div>
                         </div>
                     </div>
-                    <p class="text-center text-xs text-gray-600 mt-8">Outils développés par ORNET pour nos missions terrain.</p>
                 </div>
             </div>
 
@@ -4202,34 +4217,19 @@
 
         <!-- ========== VUE : CONTACT ========== -->
         <section id="view-contact" class="view">
-            <div class="py-10 md:py-14">
+            <div class="py-4 md:py-6">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <!-- Hero contact compact + bloc rassurant intégré -->
-                    <div class="grid lg:grid-cols-2 gap-8 mb-8 fade-in items-start">
-                        <div>
-                            <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-4">
-                                <span class="w-8 h-px bg-accent-cyan"></span><span>Contact</span>
-                            </div>
-                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Discutons de votre<br>architecture réseau.</h2>
-                            <p class="text-gray-400 mb-6">Décrivez votre besoin, nous vous répondons sous 24h.</p>
-                            <!-- Bloc rassurant -->
-                            <div class="glass-card rounded-xl p-5" style="border-color:rgba(0,212,255,.1)">
-                                <p class="text-white font-semibold text-sm mb-3">En 30 minutes, vous saurez :</p>
-                                <div class="space-y-2 text-sm text-gray-400">
-                                    <span class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-accent-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Si le problème est simple</span>
-                                    <span class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-accent-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>S'il nécessite un audit structuré</span>
-                                    <span class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-accent-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Quel budget prévoir</span>
-                                    <span class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-accent-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Si ORNET est le bon interlocuteur</span>
-                                </div>
-                            </div>
+                    <!-- Hero contact — titre + sous-texte immédiat -->
+                    <div class="mb-6 fade-in">
+                        <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-3">
+                            <span class="w-8 h-px bg-accent-cyan"></span><span>Contact</span>
                         </div>
-                        <!-- Calendly CTA rapide -->
-                        <div class="flex items-center justify-center lg:justify-end">
-                            <a href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/r-okemba-ornetwork/30min'});return false;"
-                                class="group inline-flex items-center justify-center px-8 py-4 gradient-blue text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all text-base">
-                                Réserver un appel stratégique
-                                <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-2">Discutons de votre architecture réseau.</h2>
+                        <p class="text-gray-400 mb-4">Décrivez votre besoin — réponse sous 24h. Sans engagement.</p>
+                        <div class="flex flex-wrap gap-4 text-xs text-gray-500">
+                            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Réponse sous 24h</span>
+                            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>NDA possible</span>
+                            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Sans engagement</span>
                         </div>
                     </div>
                     <div class="grid lg:grid-cols-5 gap-8">
@@ -4401,13 +4401,6 @@
                         </div>
                     </div>
                 </div>
-                    <!-- Bloc crédibilité sous formulaire -->
-                    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-10 text-xs text-gray-500 fade-in">
-                        <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><strong class="text-gray-300">150+</strong> sites audités</span>
-                        <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><strong class="text-gray-300">12+</strong> ans terrain</span>
-                        <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Indépendant constructeur</span>
-                        <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Expertise certifiée haut niveau</span>
-                    </div>
                 </div>
             </div>
         </section>
@@ -5088,17 +5081,22 @@
             // === INITIAL FADE-IN ===
             setTimeout(() => animateFadeIns(document.getElementById('view-accueil')), 200);
 
-            // === LAB CCI CHECKER ===
+            // === LAB CCI CHECKER — Version Pro ===
             (function() {
                 const bandSel = document.getElementById('lab-cci-band');
                 const apSlider = document.getElementById('lab-cci-aps');
                 const apVal = document.getElementById('lab-cci-ap-val');
                 const widthSel = document.getElementById('lab-cci-width');
+                const surfaceEl = document.getElementById('lab-cci-surface');
+                const clientsEl = document.getElementById('lab-cci-clients');
                 const channelsEl = document.getElementById('cci-channels');
                 const ratioEl = document.getElementById('cci-ratio');
+                const scoreEl = document.getElementById('cci-score');
                 const riskEl = document.getElementById('cci-risk');
                 const fillEl = document.getElementById('cci-fill');
-                const adviceEl = document.getElementById('cci-advice');
+                const densityEl = document.getElementById('cci-density');
+                const cpaEl = document.getElementById('cci-clients-per-ap');
+                const recsEl = document.getElementById('cci-recs');
                 if (!bandSel) return;
 
                 const channelMap = {
@@ -5111,85 +5109,169 @@
                     const band = bandSel.value;
                     const numAPs = parseInt(apSlider.value);
                     const width = parseInt(widthSel.value);
+                    const surface = parseInt(surfaceEl.value) || 500;
+                    const clients = parseInt(clientsEl.value) || 100;
                     apVal.textContent = numAPs + ' AP';
 
                     const channels = channelMap[band]?.[width] || 1;
                     const ratio = numAPs / channels;
+                    const apDensity = surface > 0 ? (numAPs / surface * 1000) : 0;
+                    const clientsPerAp = numAPs > 0 ? Math.round(clients / numAPs) : 0;
 
                     channelsEl.textContent = channels;
                     ratioEl.textContent = ratio.toFixed(1);
+                    densityEl.textContent = apDensity.toFixed(1) + ' AP / 1000 m²';
+                    cpaEl.textContent = clientsPerAp + ' clients/AP';
 
-                    let riskText, riskCls, fillW, fillColor, advice;
-                    if (ratio <= 1) {
-                        riskText = 'Faible'; riskCls = 'text-green-400 bg-green-500/20';
-                        fillW = Math.max(8, ratio * 33); fillColor = '#00C853';
-                        advice = 'Configuration optimale — chaque AP dispose de son propre canal. Interférences co-canal minimales.';
-                    } else if (ratio <= 2) {
-                        riskText = 'Modéré'; riskCls = 'text-yellow-400 bg-yellow-500/20';
-                        fillW = 33 + (ratio - 1) * 33; fillColor = '#FFB800';
-                        advice = 'Canaux partagés entre ' + ratio.toFixed(1) + ' AP en moyenne. Recommandation : réduire la largeur à 20 MHz ou migrer vers 5/6 GHz.';
-                    } else {
-                        riskText = 'Élevé'; riskCls = 'text-red-400 bg-red-500/20';
-                        fillW = Math.min(100, 66 + (ratio - 2) * 17); fillColor = '#EF4444';
-                        advice = 'CCI critique — ' + ratio.toFixed(1) + ' AP/canal. Actions : passer en 20 MHz, utiliser 5/6 GHz, réduire TX power, revoir la densité AP.';
-                    }
+                    // Score CCI 0-100 (0=perfect, 100=worst)
+                    let score = Math.min(100, Math.round(ratio * 33));
+                    if (width >= 80) score = Math.min(100, score + 15);
+                    if (band === '2.4' && numAPs > 3) score = Math.min(100, score + 20);
+                    scoreEl.innerHTML = score + ' <span class="text-xs font-normal text-gray-500">/ 100</span>';
+
+                    let riskText, riskCls, fillColor;
+                    if (score <= 33) { riskText = 'Faible'; riskCls = 'text-green-400 bg-green-500/20'; fillColor = '#00C853'; }
+                    else if (score <= 66) { riskText = 'Modéré'; riskCls = 'text-yellow-400 bg-yellow-500/20'; fillColor = '#FFB800'; }
+                    else { riskText = 'Élevé'; riskCls = 'text-red-400 bg-red-500/20'; fillColor = '#EF4444'; }
+
                     riskEl.textContent = riskText;
                     riskEl.className = 'text-sm font-bold px-3 py-1 rounded-full ' + riskCls;
-                    fillEl.style.width = fillW + '%';
+                    fillEl.style.width = score + '%';
                     fillEl.style.backgroundColor = fillColor;
-                    adviceEl.textContent = advice;
+
+                    // Dynamic recommendations
+                    const recs = [];
+                    if (width > 20 && ratio > 1) recs.push('→ Passer en 20 MHz pour maximiser les canaux disponibles');
+                    if (band === '2.4' && numAPs > 3) recs.push('→ Migrer vers 5 ou 6 GHz (3 canaux insuffisants)');
+                    if (ratio > 2) recs.push('→ Réduire la puissance TX pour limiter la couverture par cellule');
+                    if (ratio > 3) recs.push('→ Revoir le design : trop d\'AP pour cette bande/largeur');
+                    if (clientsPerAp > 30) recs.push('→ Densité clients élevée — envisager des AP supplémentaires');
+                    if (band !== '6' && ratio > 1.5) recs.push('→ Wi-Fi 6E (6 GHz) offrirait ' + channelMap['6'][width] + ' canaux en ' + width + ' MHz');
+                    const optWidth = ratio > 1 ? 20 : width;
+                    if (optWidth !== width) recs.push('→ Largeur optimale recommandée : ' + optWidth + ' MHz');
+                    if (recs.length === 0) recs.push('✓ Configuration optimale — aucune action requise');
+                    recsEl.innerHTML = recs.map(r => '<p>' + r + '</p>').join('');
                 }
 
-                [bandSel, apSlider, widthSel].forEach(el => el.addEventListener('input', updateCCI));
+                [bandSel, apSlider, widthSel, surfaceEl, clientsEl].forEach(el => el.addEventListener('input', updateCCI));
                 updateCCI();
             })();
 
-            // === LAB SUBNET CALCULATOR ===
-            window.calcSubnet = function() {
-                const input = document.getElementById('subnet-input').value.trim();
-                const resultDiv = document.getElementById('subnet-result');
-                if (!input) { resultDiv.classList.add('hidden'); return; }
+            // === LAB SUBNET CALCULATOR — Version Pro ===
+            (function() {
+                let lastSubnetData = null;
 
-                const regex = /^(\d{1,3}\.){3}\d{1,3}\/\d{1,2}$/;
-                if (!regex.test(input)) {
-                    resultDiv.innerHTML = '<p class="text-red-400">Format invalide — utilisez la notation CIDR (ex: 192.168.10.0/24)</p>';
-                    resultDiv.classList.remove('hidden'); return;
+                function i2ip(n) { return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.'); }
+
+                function getIpClass(ip) {
+                    const first = (ip>>>24)&255;
+                    if (first < 128) return 'A';
+                    if (first < 192) return 'B';
+                    if (first < 224) return 'C';
+                    if (first < 240) return 'D (Multicast)';
+                    return 'E (Réservé)';
                 }
 
-                const [ipStr, cidrStr] = input.split('/');
-                const cidr = parseInt(cidrStr, 10);
-                const octets = ipStr.split('.').map(Number);
-                if (cidr < 0 || cidr > 32 || octets.some(o => o > 255)) {
-                    resultDiv.innerHTML = '<p class="text-red-400">Valeurs hors limites.</p>';
-                    resultDiv.classList.remove('hidden'); return;
+                function isPrivate(ip) {
+                    const a = (ip>>>24)&255, b = (ip>>>16)&255;
+                    if (a === 10) return true;
+                    if (a === 172 && b >= 16 && b <= 31) return true;
+                    if (a === 192 && b === 168) return true;
+                    return false;
                 }
 
-                const i2ip = (n) => [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
-                const ipInt = ((octets[0]<<24)|(octets[1]<<16)|(octets[2]<<8)|octets[3])>>>0;
-                const mask = cidr === 0 ? 0 : (~0<<(32-cidr))>>>0;
-                const wildcard = (~mask)>>>0;
-                const network = (ipInt & mask)>>>0;
-                const broadcast = (network | wildcard)>>>0;
+                window.calcSubnet = function() {
+                    const input = document.getElementById('subnet-input').value.trim();
+                    const resultDiv = document.getElementById('subnet-result');
+                    if (!input) { resultDiv.classList.add('hidden'); lastSubnetData = null; return; }
 
-                let firstUsable, lastUsable, hosts;
-                if (cidr === 32) { firstUsable = lastUsable = i2ip(network); hosts = 1; }
-                else if (cidr === 31) { firstUsable = i2ip(network); lastUsable = i2ip(broadcast); hosts = 2; }
-                else { firstUsable = i2ip((network+1)>>>0); lastUsable = i2ip((broadcast-1)>>>0); hosts = broadcast - network - 1; }
+                    const regex = /^(\d{1,3}\.){3}\d{1,3}\/\d{1,2}$/;
+                    if (!regex.test(input)) {
+                        resultDiv.innerHTML = '<p class="text-red-400">Format invalide — notation CIDR attendue (ex: 192.168.10.0/24)</p>';
+                        resultDiv.classList.remove('hidden'); lastSubnetData = null; return;
+                    }
 
-                resultDiv.innerHTML =
-                    '<div class="grid grid-cols-2 gap-x-4 gap-y-2">' +
-                    '<span class="text-gray-500">Réseau</span><span class="text-white">' + i2ip(network) + '/' + cidr + '</span>' +
-                    '<span class="text-gray-500">Masque</span><span class="text-white">' + i2ip(mask) + '</span>' +
-                    '<span class="text-gray-500">Wildcard</span><span class="text-gray-400">' + i2ip(wildcard) + '</span>' +
-                    '<span class="text-gray-500">Broadcast</span><span class="text-white">' + i2ip(broadcast) + '</span>' +
-                    '<span class="text-gray-500">1ère IP</span><span class="text-accent-green">' + firstUsable + '</span>' +
-                    '<span class="text-gray-500">Dernière IP</span><span class="text-accent-green">' + lastUsable + '</span>' +
-                    '<span class="text-gray-500">Hôtes</span><span class="text-accent-cyan font-bold">' + hosts.toLocaleString('fr-FR') + '</span>' +
-                    '</div>';
-                resultDiv.classList.remove('hidden');
-            };
+                    const [ipStr, cidrStr] = input.split('/');
+                    const cidr = parseInt(cidrStr, 10);
+                    const octets = ipStr.split('.').map(Number);
+                    if (cidr < 0 || cidr > 32 || octets.some(o => o > 255)) {
+                        resultDiv.innerHTML = '<p class="text-red-400">Valeurs hors limites.</p>';
+                        resultDiv.classList.remove('hidden'); lastSubnetData = null; return;
+                    }
 
-            // === LAB MAC CONVERTER (with OUI + randomization) ===
+                    const ipInt = ((octets[0]<<24)|(octets[1]<<16)|(octets[2]<<8)|octets[3])>>>0;
+                    const mask = cidr === 0 ? 0 : (~0<<(32-cidr))>>>0;
+                    const wildcard = (~mask)>>>0;
+                    const network = (ipInt & mask)>>>0;
+                    const broadcast = (network | wildcard)>>>0;
+
+                    let firstUsable, lastUsable, hosts;
+                    if (cidr === 32) { firstUsable = lastUsable = i2ip(network); hosts = 1; }
+                    else if (cidr === 31) { firstUsable = i2ip(network); lastUsable = i2ip(broadcast); hosts = 2; }
+                    else { firstUsable = i2ip((network+1)>>>0); lastUsable = i2ip((broadcast-1)>>>0); hosts = broadcast - network - 1; }
+
+                    const ipClass = getIpClass(network);
+                    const pvt = isPrivate(network);
+
+                    // Wi-Fi capacity estimation
+                    const wifiPerSSID = Math.min(hosts - 3, 200); // -3 for GW, DHCP, buffer
+                    const recVLAN = hosts > 500 ? 'Trop large — segmenter en /24 ou /25' : (hosts > 250 ? 'Segmentation recommandée (/25 ou /26)' : 'OK pour VLAN Wi-Fi');
+                    const recColor = hosts > 500 ? 'text-red-400' : (hosts > 250 ? 'text-yellow-400' : 'text-green-400');
+
+                    lastSubnetData = {
+                        input: input, network: i2ip(network) + '/' + cidr,
+                        mask: i2ip(mask), wildcard: i2ip(wildcard),
+                        broadcast: i2ip(broadcast), firstUsable: firstUsable,
+                        lastUsable: lastUsable, hosts: hosts,
+                        class: ipClass, private: pvt,
+                        wifiCapacity: wifiPerSSID, wifiRec: recVLAN
+                    };
+
+                    resultDiv.innerHTML =
+                        '<div class="grid grid-cols-2 gap-x-4 gap-y-2">' +
+                        '<span class="text-gray-500">Réseau</span><span class="text-white">' + i2ip(network) + '/' + cidr + '</span>' +
+                        '<span class="text-gray-500">Masque</span><span class="text-white">' + i2ip(mask) + '</span>' +
+                        '<span class="text-gray-500">Wildcard</span><span class="text-gray-400">' + i2ip(wildcard) + '</span>' +
+                        '<span class="text-gray-500">Broadcast</span><span class="text-white">' + i2ip(broadcast) + '</span>' +
+                        '<span class="text-gray-500">1ère IP</span><span class="text-accent-green">' + firstUsable + '</span>' +
+                        '<span class="text-gray-500">Dernière IP</span><span class="text-accent-green">' + lastUsable + '</span>' +
+                        '<span class="text-gray-500">Hôtes</span><span class="text-accent-cyan font-bold">' + hosts.toLocaleString('fr-FR') + '</span>' +
+                        '<span class="text-gray-500">Classe</span><span class="text-gray-300">' + ipClass + (pvt ? ' <span class="text-yellow-500">(Privé)</span>' : ' <span class="text-gray-500">(Public)</span>') + '</span>' +
+                        '</div>' +
+                        '<div class="border-t border-white/5 mt-3 pt-2 space-y-1">' +
+                        '<p class="text-[10px] text-gray-500 uppercase font-semibold">Capacité Wi-Fi (VLAN)</p>' +
+                        '<p class="text-xs text-gray-300">Max clients/SSID : <strong class="text-accent-cyan">' + wifiPerSSID + '</strong></p>' +
+                        '<p class="text-xs ' + recColor + '">' + recVLAN + '</p>' +
+                        '</div>';
+                    resultDiv.classList.remove('hidden');
+                };
+
+                window.exportSubnetJSON = function() {
+                    if (!lastSubnetData) {
+                        // Calculate first if not done
+                        window.calcSubnet();
+                        if (!lastSubnetData) return;
+                    }
+                    const json = JSON.stringify(lastSubnetData, null, 2);
+                    navigator.clipboard.writeText(json).then(() => {
+                        const btn = document.querySelector('[onclick="exportSubnetJSON()"]');
+                        if (btn) {
+                            const orig = btn.innerHTML;
+                            btn.innerHTML = '✓ Copié !';
+                            btn.classList.add('border-accent-green/50', 'text-accent-green');
+                            setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('border-accent-green/50', 'text-accent-green'); }, 1500);
+                        }
+                    }).catch(() => {
+                        // Fallback
+                        const ta = document.createElement('textarea');
+                        ta.value = json; document.body.appendChild(ta);
+                        ta.select(); document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    });
+                };
+            })();
+
+            // === LAB MAC CONVERTER — Version Pro (OUI + randomisation + device type) ===
             window.convertMAC = function() {
                 const input = document.getElementById('mac-input').value.trim();
                 const resultDiv = document.getElementById('mac-result');
@@ -5204,36 +5286,88 @@
                 const colon = clean.match(/.{2}/g).join(':');
                 const dash = clean.match(/.{2}/g).join('-').toUpperCase();
                 const cisco = clean.match(/.{4}/g).join('.');
+                const eui64 = clean.substring(0,6) + 'fffe' + clean.substring(6);
+                const eui64Fmt = eui64.match(/.{4}/g).join(':');
 
                 const firstByte = parseInt(clean.substring(0, 2), 16);
                 const isLocal = (firstByte & 0x02) !== 0;
                 const isMulticast = (firstByte & 0x01) !== 0;
 
                 const oui = clean.substring(0, 6);
+                // Extended OUI database with device category
                 const ouiDB = {
-                    '00000c':'Cisco','001bd4':'Cisco','0023ab':'Cisco','001a2b':'Cisco','002655':'Cisco',
-                    '005079':'Cisco (Meraki)','0018b9':'Cisco (Meraki)',
-                    'ac1f6b':'Aruba','002722':'Aruba','9c1c12':'Aruba','bc6778':'HP/Aruba',
-                    '48d224':'Ruckus','3cfa06':'Ruckus',
-                    '002568':'Juniper/Mist','5c5b35':'Juniper/Mist',
-                    '3c22fb':'Apple','6c709f':'Apple','a4b197':'Apple','f0dbf8':'Apple','bc5436':'Apple',
-                    '8c8590':'Intel','68a3c4':'Intel','a0369f':'Intel','b4d5bd':'Intel','f8bc12':'Intel',
-                    'b0a737':'Samsung','c4731e':'Samsung','1c5cf2':'Samsung',
-                    '000c29':'VMware','005056':'VMware','080027':'VirtualBox',
-                    '00155d':'Microsoft (Hyper-V)','0050f2':'Microsoft',
-                    'a41f72':'Dell','308d99':'HP',
-                    'f4bd9e':'Fortinet','704ca5':'Fortinet',
-                    '88157e':'Huawei','707be8':'Huawei',
-                    'dc5360':'TP-Link','50c7bf':'TP-Link','e894f6':'TP-Link',
-                    'a062db':'Extreme','00e02b':'Extreme'
+                    '00000c': { v: 'Cisco', cat: 'infra' },
+                    '001bd4': { v: 'Cisco', cat: 'infra' },
+                    '0023ab': { v: 'Cisco', cat: 'infra' },
+                    '001a2b': { v: 'Cisco', cat: 'infra' },
+                    '002655': { v: 'Cisco', cat: 'infra' },
+                    '005079': { v: 'Cisco Meraki', cat: 'infra' },
+                    '0018b9': { v: 'Cisco Meraki', cat: 'infra' },
+                    'ac1f6b': { v: 'Aruba', cat: 'infra' },
+                    '002722': { v: 'Aruba', cat: 'infra' },
+                    '9c1c12': { v: 'Aruba', cat: 'infra' },
+                    'bc6778': { v: 'HP/Aruba', cat: 'infra' },
+                    '48d224': { v: 'Ruckus', cat: 'infra' },
+                    '3cfa06': { v: 'Ruckus', cat: 'infra' },
+                    '002568': { v: 'Juniper/Mist', cat: 'infra' },
+                    '5c5b35': { v: 'Juniper/Mist', cat: 'infra' },
+                    'f4bd9e': { v: 'Fortinet', cat: 'infra' },
+                    '704ca5': { v: 'Fortinet', cat: 'infra' },
+                    '88157e': { v: 'Huawei', cat: 'infra' },
+                    '707be8': { v: 'Huawei', cat: 'infra' },
+                    'a062db': { v: 'Extreme', cat: 'infra' },
+                    '00e02b': { v: 'Extreme', cat: 'infra' },
+                    'dc5360': { v: 'TP-Link', cat: 'infra' },
+                    '50c7bf': { v: 'TP-Link', cat: 'infra' },
+                    'e894f6': { v: 'TP-Link', cat: 'infra' },
+                    '3c22fb': { v: 'Apple', cat: 'mobile' },
+                    '6c709f': { v: 'Apple', cat: 'mobile' },
+                    'a4b197': { v: 'Apple', cat: 'mobile' },
+                    'f0dbf8': { v: 'Apple', cat: 'mobile' },
+                    'bc5436': { v: 'Apple', cat: 'mobile' },
+                    'b0a737': { v: 'Samsung', cat: 'mobile' },
+                    'c4731e': { v: 'Samsung', cat: 'mobile' },
+                    '1c5cf2': { v: 'Samsung', cat: 'mobile' },
+                    '8c8590': { v: 'Intel', cat: 'endpoint' },
+                    '68a3c4': { v: 'Intel', cat: 'endpoint' },
+                    'a0369f': { v: 'Intel', cat: 'endpoint' },
+                    'b4d5bd': { v: 'Intel', cat: 'endpoint' },
+                    'f8bc12': { v: 'Intel', cat: 'endpoint' },
+                    '000c29': { v: 'VMware', cat: 'virtual' },
+                    '005056': { v: 'VMware', cat: 'virtual' },
+                    '080027': { v: 'VirtualBox', cat: 'virtual' },
+                    '00155d': { v: 'Microsoft Hyper-V', cat: 'virtual' },
+                    '0050f2': { v: 'Microsoft', cat: 'endpoint' },
+                    'a41f72': { v: 'Dell', cat: 'endpoint' },
+                    '308d99': { v: 'HP', cat: 'endpoint' }
                 };
-                const vendor = ouiDB[oui] || null;
+
+                const entry = ouiDB[oui] || null;
+                const vendor = entry ? entry.v : null;
+                const category = entry ? entry.cat : null;
+
+                // Device type classification
+                const catLabels = {
+                    'infra':    { label: 'Infrastructure réseau', cls: 'text-purple-400 bg-purple-500/20', icon: '🔧' },
+                    'mobile':   { label: 'Terminal mobile', cls: 'text-blue-400 bg-blue-500/20', icon: '📱' },
+                    'endpoint': { label: 'Endpoint / PC', cls: 'text-gray-300 bg-gray-500/20', icon: '💻' },
+                    'virtual':  { label: 'Machine virtuelle', cls: 'text-orange-400 bg-orange-500/20', icon: '☁️' }
+                };
 
                 let vendorLine = '';
                 if (vendor) {
                     vendorLine = '<div class="flex justify-between"><span class="text-gray-500">Fabricant</span><span class="text-accent-cyan">' + vendor + '</span></div>';
                 } else if (!isLocal) {
                     vendorLine = '<div class="flex justify-between"><span class="text-gray-500">OUI</span><span class="text-gray-400">' + oui.match(/.{2}/g).join(':') + ' (non référencé)</span></div>';
+                }
+
+                // Device type line
+                let deviceLine = '';
+                if (isLocal) {
+                    deviceLine = '<div class="flex justify-between items-center"><span class="text-gray-500">Device</span><span class="text-xs text-yellow-400 bg-yellow-500/20 px-2 py-0.5 rounded">📱 Probablement terminal (MAC randomisée)</span></div>';
+                } else if (category && catLabels[category]) {
+                    const cl = catLabels[category];
+                    deviceLine = '<div class="flex justify-between items-center"><span class="text-gray-500">Device</span><span class="text-xs ' + cl.cls + ' px-2 py-0.5 rounded">' + cl.icon + ' ' + cl.label + '</span></div>';
                 }
 
                 const typeBadge = isLocal
@@ -5248,9 +5382,11 @@
                     '<div class="flex justify-between"><span class="text-gray-500">IEEE 802</span><span class="text-white">' + colon + '</span></div>' +
                     '<div class="flex justify-between"><span class="text-gray-500">Cisco IOS</span><span class="text-white">' + cisco + '</span></div>' +
                     '<div class="flex justify-between"><span class="text-gray-500">Windows</span><span class="text-white">' + dash + '</span></div>' +
-                    '<div class="flex justify-between"><span class="text-gray-500">Brut</span><span class="text-gray-400">' + clean + '</span></div>' +
+                    '<div class="flex justify-between"><span class="text-gray-500">EUI-64</span><span class="text-gray-400">' + eui64Fmt + '</span></div>' +
                     vendorLine +
+                    deviceLine +
                     '<div class="flex justify-between items-center"><span class="text-gray-500">Type</span><span class="flex gap-2">' + typeBadge + castBadge + '</span></div>' +
+                    (isLocal ? '<p class="text-[10px] text-yellow-500/70 mt-1">⚠ MAC randomisée détectée (bit LAA=1). L\'OUI n\'est pas significatif — utilisez le profiling RADIUS/ISE.</p>' : '') +
                     '</div>';
                 resultDiv.classList.remove('hidden');
             };
@@ -5389,45 +5525,209 @@
                 setTimeout(drawCCI, 300);
             }
 
-        // ========== RF Calculator ==========
-        const rfFreq = document.getElementById('rf-freq');
-        const rfDist = document.getElementById('rf-distance');
-        const rfDistVal = document.getElementById('rf-dist-val');
-        const rfTx = document.getElementById('rf-txpower');
-        const rfGain = document.getElementById('rf-txgain');
-        const rfFspl = document.getElementById('rf-fspl');
-        const rfReceived = document.getElementById('rf-received');
-        const rfQuality = document.getElementById('rf-quality');
-
-        function calcRF() {
-            if (!rfFreq) return;
-            const f = parseFloat(rfFreq.value);
-            const d = parseFloat(rfDist.value);
-            const tx = parseFloat(rfTx.value);
-            const gain = parseFloat(rfGain.value);
-            rfDistVal.textContent = d + ' m';
-            // FSPL = 20·log10(d_m) + 20·log10(f_MHz) - 27.55
-            const fspl = 20 * Math.log10(d) + 20 * Math.log10(f) - 27.55;
-            const received = tx + gain - fspl;
-            rfFspl.textContent = fspl.toFixed(1) + ' dB';
-            rfReceived.textContent = received.toFixed(1) + ' dBm';
-            let quality = '', color = '', barW = 0;
-            if (received > -50) { quality = 'Excellent'; color = '#00C853'; barW = 100; }
-            else if (received > -60) { quality = 'Très bon'; color = '#00C853'; barW = 83; }
-            else if (received > -67) { quality = 'Bon (VoIP OK)'; color = '#00D4FF'; barW = 66; }
-            else if (received > -72) { quality = 'Acceptable (data)'; color = '#FFB800'; barW = 50; }
-            else if (received > -80) { quality = 'Faible'; color = '#EF4444'; barW = 30; }
-            else { quality = 'Insuffisant'; color = '#EF4444'; barW = 10; }
-            rfQuality.textContent = quality;
-            rfQuality.style.color = color;
+        // ========== RF Calculator — Version Avancée ==========
+        (function() {
+            const rfFreq = document.getElementById('rf-freq');
+            const rfDist = document.getElementById('rf-distance');
+            const rfDistVal = document.getElementById('rf-dist-val');
+            const rfTx = document.getElementById('rf-txpower');
+            const rfGain = document.getElementById('rf-txgain');
+            const rfObstacle = document.getElementById('rf-obstacle');
+            const rfFspl = document.getElementById('rf-fspl');
+            const rfReceived = document.getElementById('rf-received');
+            const rfQuality = document.getElementById('rf-quality');
+            const rfSnr = document.getElementById('rf-snr');
+            const rfMcs = document.getElementById('rf-mcs');
             const rfFill = document.getElementById('rf-fill');
-            if (rfFill) { rfFill.style.width = barW + '%'; rfFill.style.backgroundColor = color; }
-        }
+            const rfChart = document.getElementById('rf-chart');
+            if (!rfFreq) return;
 
-        if (rfFreq) {
-            [rfFreq, rfDist, rfTx, rfGain].forEach(el => el.addEventListener('input', calcRF));
+            const NOISE_FLOOR = -95; // dBm typical Wi-Fi noise floor
+
+            // MCS lookup table (Wi-Fi 6, 80 MHz, 1 SS) — SNR thresholds
+            const mcsTable = [
+                { mcs: 0, snr: 5,  rate: '36 Mbps' },
+                { mcs: 1, snr: 8,  rate: '72 Mbps' },
+                { mcs: 2, snr: 11, rate: '108 Mbps' },
+                { mcs: 3, snr: 14, rate: '144 Mbps' },
+                { mcs: 4, snr: 18, rate: '216 Mbps' },
+                { mcs: 5, snr: 22, rate: '288 Mbps' },
+                { mcs: 6, snr: 25, rate: '324 Mbps' },
+                { mcs: 7, snr: 28, rate: '360 Mbps' },
+                { mcs: 8, snr: 32, rate: '432 Mbps' },
+                { mcs: 9, snr: 35, rate: '480 Mbps' },
+                { mcs: 10, snr: 38, rate: '540 Mbps' },
+                { mcs: 11, snr: 41, rate: '600 Mbps' }
+            ];
+
+            function getMCS(snr) {
+                let best = null;
+                for (let i = mcsTable.length - 1; i >= 0; i--) {
+                    if (snr >= mcsTable[i].snr) { best = mcsTable[i]; break; }
+                }
+                return best;
+            }
+
+            function calcRF() {
+                const f = parseFloat(rfFreq.value);
+                const d = parseFloat(rfDist.value);
+                const tx = parseFloat(rfTx.value);
+                const gain = parseFloat(rfGain.value);
+                const obstacleAtt = parseFloat(rfObstacle.value) || 0;
+                rfDistVal.textContent = d + ' m';
+
+                // FSPL = 20·log₁₀(d) + 20·log₁₀(f) − 27.55
+                const fspl = 20 * Math.log10(d) + 20 * Math.log10(f) - 27.55;
+                const totalLoss = fspl + obstacleAtt;
+                const received = tx + gain - totalLoss;
+                const snr = received - NOISE_FLOOR;
+
+                rfFspl.textContent = totalLoss.toFixed(1) + ' dB';
+                rfReceived.textContent = received.toFixed(1) + ' dBm';
+                rfSnr.textContent = snr.toFixed(0) + ' dB';
+
+                // MCS lookup
+                const mcsInfo = getMCS(snr);
+                if (mcsInfo) {
+                    rfMcs.textContent = 'MCS ' + mcsInfo.mcs + ' — ' + mcsInfo.rate;
+                    rfMcs.style.color = '#00C853';
+                } else {
+                    rfMcs.textContent = 'Hors portée (SNR insuffisant)';
+                    rfMcs.style.color = '#EF4444';
+                }
+
+                // Quality assessment
+                let quality = '', color = '', barW = 0;
+                if (received > -50) { quality = 'Excellent'; color = '#00C853'; barW = 100; }
+                else if (received > -60) { quality = 'Très bon'; color = '#00C853'; barW = 83; }
+                else if (received > -67) { quality = 'Bon (VoIP OK)'; color = '#00D4FF'; barW = 66; }
+                else if (received > -72) { quality = 'Acceptable (data)'; color = '#FFB800'; barW = 50; }
+                else if (received > -80) { quality = 'Faible'; color = '#EF4444'; barW = 30; }
+                else { quality = 'Insuffisant'; color = '#EF4444'; barW = 10; }
+                rfQuality.textContent = quality;
+                rfQuality.style.color = color;
+                if (rfFill) { rfFill.style.width = barW + '%'; rfFill.style.backgroundColor = color; }
+
+                // === RSSI vs Distance Canvas Chart ===
+                drawRFChart(f, tx, gain, obstacleAtt);
+            }
+
+            function drawRFChart(freq, txPow, gainDb, obstDb) {
+                if (!rfChart) return;
+                const dpr = window.devicePixelRatio || 1;
+                const rect = rfChart.getBoundingClientRect();
+                rfChart.width = rect.width * dpr;
+                rfChart.height = rect.height * dpr;
+                const ctx = rfChart.getContext('2d');
+                ctx.scale(dpr, dpr);
+                const W = rect.width, H = rect.height;
+                ctx.clearRect(0, 0, W, H);
+
+                const padL = 38, padR = 10, padT = 8, padB = 20;
+                const plotW = W - padL - padR, plotH = H - padT - padB;
+
+                // RSSI range: -30 to -100 dBm
+                const rssiMin = -100, rssiMax = -30;
+                const distMax = 100;
+
+                // Grid
+                ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+                ctx.lineWidth = 0.5;
+                [-40, -50, -60, -70, -80, -90].forEach(db => {
+                    const y = padT + (rssiMax - db) / (rssiMax - rssiMin) * plotH;
+                    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+                });
+
+                // Y-axis labels
+                ctx.fillStyle = '#6b7280';
+                ctx.font = '8px Inter, sans-serif';
+                ctx.textAlign = 'right';
+                [-40, -60, -80, -100].forEach(db => {
+                    const y = padT + (rssiMax - db) / (rssiMax - rssiMin) * plotH;
+                    ctx.fillText(db + '', padL - 3, y + 3);
+                });
+
+                // X-axis labels
+                ctx.textAlign = 'center';
+                [0, 25, 50, 75, 100].forEach(d => {
+                    const x = padL + (d / distMax) * plotW;
+                    ctx.fillText(d + 'm', x, H - 3);
+                });
+
+                // Threshold zones (background)
+                const thresholds = [
+                    { db: -67, color: 'rgba(0,200,83,0.06)', label: 'VoIP' },
+                    { db: -72, color: 'rgba(0,212,255,0.05)' },
+                    { db: -80, color: 'rgba(255,184,0,0.04)' }
+                ];
+                thresholds.forEach(t => {
+                    const y = padT + (rssiMax - t.db) / (rssiMax - rssiMin) * plotH;
+                    ctx.strokeStyle = t.db === -67 ? 'rgba(0,200,83,0.25)' : (t.db === -80 ? 'rgba(239,68,68,0.2)' : 'rgba(255,184,0,0.2)');
+                    ctx.lineWidth = 0.5;
+                    ctx.setLineDash([4, 4]);
+                    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+                    ctx.setLineDash([]);
+                    if (t.label) {
+                        ctx.fillStyle = 'rgba(0,200,83,0.5)';
+                        ctx.font = '7px Inter, sans-serif';
+                        ctx.textAlign = 'left';
+                        ctx.fillText(t.label, W - padR - 22, y - 2);
+                    }
+                });
+
+                // RSSI curve
+                const points = [];
+                for (let d = 1; d <= distMax; d++) {
+                    const fspl = 20 * Math.log10(d) + 20 * Math.log10(freq) - 27.55;
+                    const rssi = txPow + gainDb - fspl - obstDb;
+                    const x = padL + (d / distMax) * plotW;
+                    const clampRssi = Math.max(rssiMin, Math.min(rssiMax, rssi));
+                    const y = padT + (rssiMax - clampRssi) / (rssiMax - rssiMin) * plotH;
+                    points.push({ x, y, rssi });
+                }
+
+                // Gradient fill under curve
+                const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+                grad.addColorStop(0, 'rgba(0,212,255,0.15)');
+                grad.addColorStop(1, 'rgba(0,212,255,0.01)');
+                ctx.beginPath();
+                ctx.moveTo(points[0].x, padT + plotH);
+                points.forEach(p => ctx.lineTo(p.x, p.y));
+                ctx.lineTo(points[points.length - 1].x, padT + plotH);
+                ctx.closePath();
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                // Line
+                ctx.beginPath();
+                points.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+                ctx.strokeStyle = '#00D4FF';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Current distance indicator
+                const curDist = parseFloat(rfDist.value);
+                const cFspl = 20 * Math.log10(curDist) + 20 * Math.log10(freq) - 27.55;
+                const cRssi = Math.max(rssiMin, Math.min(rssiMax, txPow + gainDb - cFspl - obstDb));
+                const cx = padL + (curDist / distMax) * plotW;
+                const cy = padT + (rssiMax - cRssi) / (rssiMax - rssiMin) * plotH;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#00D4FF';
+                ctx.fill();
+                ctx.strokeStyle = '#050505';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            [rfFreq, rfDist, rfTx, rfGain, rfObstacle].forEach(el => el.addEventListener('input', calcRF));
+            window.addEventListener('resize', () => {
+                const f = parseFloat(rfFreq.value);
+                const obstacleAtt = parseFloat(rfObstacle.value) || 0;
+                drawRFChart(f, parseFloat(rfTx.value), parseFloat(rfGain.value), obstacleAtt);
+            });
             calcRF();
-        }
+        })();
 
         });
     </script>
