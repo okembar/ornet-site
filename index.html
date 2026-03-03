@@ -479,6 +479,41 @@
             padding-left: 1rem;
             border-left: 2px solid rgba(255, 255, 255, .04);
         }
+
+        /* State management : input feedback */
+        .input-error {
+            border-color: rgba(239, 68, 68, .5) !important;
+            box-shadow: 0 0 0 1px rgba(239, 68, 68, .2);
+        }
+
+        .input-success {
+            border-color: rgba(0, 200, 83, .4) !important;
+            box-shadow: 0 0 0 1px rgba(0, 200, 83, .15);
+        }
+
+        .form-success-msg {
+            background: rgba(0, 200, 83, .08);
+            border: 1px solid rgba(0, 200, 83, .2);
+            color: #00C853;
+            font-size: .75rem;
+            padding: .5rem .75rem;
+            border-radius: .5rem;
+            animation: fadeInUp .3s ease;
+        }
+
+        .form-error-msg {
+            background: rgba(239, 68, 68, .08);
+            border: 1px solid rgba(239, 68, 68, .2);
+            color: #ef4444;
+            font-size: .75rem;
+            padding: .5rem .75rem;
+            border-radius: .5rem;
+            animation: fadeInUp .3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .faq-item {
@@ -625,7 +660,7 @@
                     class="inline-flex items-center px-5 py-2.5 gradient-blue text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-opacity">Prendre
                     RDV</a>
             </div>
-            <button id="burger" class="md:hidden flex flex-col space-y-1.5 p-2 relative z-10" aria-label="Menu">
+            <button id="burger" class="md:hidden flex flex-col space-y-1.5 p-2 relative z-10" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                 <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="b1"></span>
                 <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="b2"></span>
                 <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="b3"></span>
@@ -2288,6 +2323,289 @@
                     </div>
                 </div>
             </div>
+
+            <!-- ========== ENGINEERING LAB — TOOLKIT COMPLET ========== -->
+            <div id="toolkit-section" class="py-20 md:py-28">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Section Header -->
+                    <div class="text-center mb-12 fade-in">
+                        <div class="inline-flex items-center space-x-2 text-accent-cyan text-xs font-semibold uppercase tracking-widest mb-4">
+                            <span class="w-8 h-px bg-accent-cyan"></span><span>Engineering Lab</span><span class="w-8 h-px bg-accent-cyan"></span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Outils d'ingénierie réseau</h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto text-sm">Calculateurs terrain utilisés quotidiennement par nos ingénieurs. Résultats instantanés, zéro installation.</p>
+                    </div>
+
+                    <!-- Toolkit Container -->
+                    <div class="glass-card rounded-2xl overflow-hidden fade-in">
+                        <!-- Tab Navigation -->
+                        <div class="flex flex-wrap border-b border-white/6 px-4 pt-3 gap-1" role="tablist" aria-label="Outils Engineering Lab">
+                            <button id="tab-wifi" role="tab" aria-selected="true" aria-controls="tool-wifi"
+                                onclick="switchToolkitTab('wifi')"
+                                class="pb-2 text-sm font-semibold text-accent-cyan border-b-2 border-accent-cyan transition-colors px-3 py-2">
+                                RF Power
+                            </button>
+                            <button id="tab-dhcp" role="tab" aria-selected="false" aria-controls="tool-dhcp"
+                                onclick="switchToolkitTab('dhcp')"
+                                class="pb-2 text-sm font-medium text-gray-500 hover:text-gray-300 border-b-2 border-transparent transition-colors px-3 py-2">
+                                DHCP Opt.43
+                            </button>
+                            <button id="tab-mac" role="tab" aria-selected="false" aria-controls="tool-mac"
+                                onclick="switchToolkitTab('mac')"
+                                class="pb-2 text-sm font-medium text-gray-500 hover:text-gray-300 border-b-2 border-transparent transition-colors px-3 py-2">
+                                MAC Format
+                            </button>
+                            <button id="tab-fspl" role="tab" aria-selected="false" aria-controls="tool-fspl"
+                                onclick="switchToolkitTab('fspl')"
+                                class="pb-2 text-sm font-medium text-gray-500 hover:text-gray-300 border-b-2 border-transparent transition-colors px-3 py-2">
+                                FSPL
+                            </button>
+                            <button id="tab-ipv4" role="tab" aria-selected="false" aria-controls="tool-ipv4"
+                                onclick="switchToolkitTab('ipv4')"
+                                class="pb-2 text-sm font-medium text-gray-500 hover:text-gray-300 border-b-2 border-transparent transition-colors px-3 py-2">
+                                IPv4 Subnet
+                            </button>
+                        </div>
+
+                        <!-- ===== TOOL 1 : RF Power Calculator ===== -->
+                        <div id="tool-wifi" role="tabpanel" aria-labelledby="tab-wifi" class="p-6 md:p-8">
+                            <div class="mb-5">
+                                <h3 class="text-lg font-bold text-white mb-1">RF Power Calculator</h3>
+                                <p class="text-xs text-gray-500">Conversion dBm ↔ mW et calcul EIRP avec gain d'antenne</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                <div>
+                                    <label for="calc-dbm" class="block text-xs font-medium text-gray-400 mb-1.5">Puissance (dBm)</label>
+                                    <input type="number" id="calc-dbm" step="0.1" placeholder="ex: 20"
+                                        oninput="calcRF('dbm')"
+                                        class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors placeholder:text-gray-600"
+                                        aria-describedby="calc-dbm-help">
+                                    <p id="calc-dbm-help" class="text-[10px] text-gray-600 mt-1">Plage typique : -30 à 36 dBm</p>
+                                </div>
+                                <div>
+                                    <label for="calc-mw" class="block text-xs font-medium text-gray-400 mb-1.5">Puissance (mW)</label>
+                                    <input type="number" id="calc-mw" step="0.01" placeholder="ex: 100"
+                                        oninput="calcRF('mw')"
+                                        class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors placeholder:text-gray-600">
+                                </div>
+                                <div>
+                                    <label for="calc-dbi" class="block text-xs font-medium text-gray-400 mb-1.5">Gain antenne (dBi)</label>
+                                    <input type="number" id="calc-dbi" step="0.1" value="0" placeholder="ex: 6"
+                                        oninput="calcRF('dbi')"
+                                        class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors placeholder:text-gray-600">
+                                </div>
+                            </div>
+                            <!-- RF Results -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-dark-800/50 rounded-xl p-4 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">EIRP</p>
+                                    <p id="eirp-dbm" class="text-xl font-bold text-white font-mono">-- <span class="text-sm font-normal text-gray-400">dBm</span></p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-4 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">EIRP</p>
+                                    <p id="eirp-mw" class="text-xl font-bold text-white font-mono">-- <span class="text-sm font-normal text-accent-green/70">mW</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== TOOL 2 : DHCP Option 43 Generator ===== -->
+                        <div id="tool-dhcp" role="tabpanel" aria-labelledby="tab-dhcp" class="p-6 md:p-8 hidden">
+                            <div class="mb-5">
+                                <h3 class="text-lg font-bold text-white mb-1">DHCP Option 43 Generator</h3>
+                                <p class="text-xs text-gray-500">Générez la valeur hexadécimale Option 43 pour vos WLC Cisco</p>
+                            </div>
+                            <div class="mb-4">
+                                <label for="wlc-ips" class="block text-xs font-medium text-gray-400 mb-1.5">Adresses IP WLC (séparées par des virgules, max 4)</label>
+                                <input type="text" id="wlc-ips" placeholder="ex: 10.0.0.1, 10.0.0.2"
+                                    oninput="generateOption43()"
+                                    class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors placeholder:text-gray-600"
+                                    aria-describedby="wlc-ips-help">
+                                <p id="wlc-ips-help" class="text-[10px] text-gray-600 mt-1">Format IPv4 valide, 1 à 4 adresses</p>
+                            </div>
+                            <div id="dhcp-error" class="hidden mb-3 text-xs text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2" role="alert">
+                                <span class="font-medium">Format invalide.</span> Vérifiez les adresses IP (ex: 192.168.1.1, 10.0.0.1). Max 4 adresses.
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-dark-800/50 rounded-xl p-4 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Valeur Hex</p>
+                                    <p id="dhcp-hex-out" class="text-sm font-mono text-accent-cyan break-all min-h-[1.25rem]"></p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-4 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Commande IOS</p>
+                                    <p id="dhcp-cmd-out" class="text-sm font-mono text-accent-green break-all min-h-[1.25rem]"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== TOOL 3 : MAC Address Formatter ===== -->
+                        <div id="tool-mac" role="tabpanel" aria-labelledby="tab-mac" class="p-6 md:p-8 hidden">
+                            <div class="mb-5">
+                                <h3 class="text-lg font-bold text-white mb-1">MAC Address Formatter</h3>
+                                <p class="text-xs text-gray-500">Convertissez une adresse MAC entre les formats Cisco IOS, Standard (Linux) et Windows</p>
+                            </div>
+                            <div class="mb-4">
+                                <label for="mac-input" class="block text-xs font-medium text-gray-400 mb-1.5">Adresse MAC (tout format accepté)</label>
+                                <input type="text" id="mac-input" placeholder="ex: AA:BB:CC:DD:EE:FF ou aabb.ccdd.eeff"
+                                    oninput="formatMac()"
+                                    maxlength="17"
+                                    class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors placeholder:text-gray-600"
+                                    aria-describedby="mac-input-help">
+                                <p id="mac-input-help" class="text-[10px] text-gray-600 mt-1">Accepte : AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, aabb.ccdd.eeff</p>
+                            </div>
+                            <div id="mac-error" class="hidden mb-3 text-xs text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2" role="alert">
+                                <span class="font-medium">Format invalide.</span> Entrez 12 caractères hexadécimaux (0-9, A-F).
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-dark-800/50 rounded-xl p-4 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Cisco IOS</p>
+                                    <p id="mac-cisco-out" class="text-sm font-mono text-accent-cyan min-h-[1.25rem]"></p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-4 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Standard (Linux)</p>
+                                    <p id="mac-std-out" class="text-sm font-mono text-accent-green min-h-[1.25rem]"></p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-4 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Windows</p>
+                                    <p id="mac-win-out" class="text-sm font-mono text-white min-h-[1.25rem]"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== TOOL 4 : FSPL Calculator ===== -->
+                        <div id="tool-fspl" role="tabpanel" aria-labelledby="tab-fspl" class="p-6 md:p-8 hidden">
+                            <div class="mb-5">
+                                <h3 class="text-lg font-bold text-white mb-1">Free Space Path Loss (FSPL)</h3>
+                                <p class="text-xs text-gray-500">Calcul de l'atténuation en espace libre selon la distance et la fréquence</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div>
+                                    <label for="fspl-dist" class="block text-xs font-medium text-gray-400 mb-1.5">Distance (mètres)</label>
+                                    <input type="number" id="fspl-dist" step="0.1" min="0.1" placeholder="ex: 50"
+                                        oninput="calcFSPL()"
+                                        class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors placeholder:text-gray-600">
+                                </div>
+                                <div>
+                                    <label for="fspl-freq" class="block text-xs font-medium text-gray-400 mb-1.5">Fréquence (MHz)</label>
+                                    <select id="fspl-freq" onchange="calcFSPL()"
+                                        class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors">
+                                        <option value="2400">2.4 GHz (2400 MHz)</option>
+                                        <option value="5200">5 GHz (5200 MHz)</option>
+                                        <option value="5745">5 GHz DFS (5745 MHz)</option>
+                                        <option value="5975">6 GHz U-NII-5 (5975 MHz)</option>
+                                        <option value="6525">6 GHz U-NII-7 (6525 MHz)</option>
+                                        <option value="6875">6 GHz U-NII-8 (6875 MHz)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- FSPL Result -->
+                            <div class="bg-dark-800/50 rounded-xl p-5 border border-white/5 text-center">
+                                <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-2">Atténuation en espace libre</p>
+                                <p id="fspl-result" class="text-2xl font-bold text-white font-mono">-- <span class="text-sm font-normal text-red-400/70">dB</span></p>
+                            </div>
+                        </div>
+
+                        <!-- ===== TOOL 5 : IPv4 Subnet Calculator ===== -->
+                        <div id="tool-ipv4" role="tabpanel" aria-labelledby="tab-ipv4" class="p-6 md:p-8 hidden">
+                            <div class="mb-5">
+                                <h3 class="text-lg font-bold text-white mb-1">IPv4 Subnet Calculator</h3>
+                                <p class="text-xs text-gray-500">Calculez réseau, broadcast, masque, wildcard et découpez en sous-réseaux</p>
+                            </div>
+                            <div class="mb-4">
+                                <label for="cidr-input" class="block text-xs font-medium text-gray-400 mb-1.5">Adresse CIDR</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="cidr-input" placeholder="ex: 192.168.1.0/24"
+                                        class="flex-1 bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors placeholder:text-gray-600 font-mono"
+                                        aria-describedby="cidr-input-help">
+                                    <button onclick="calcSubnet()" class="px-5 py-2.5 gradient-blue text-white text-sm font-semibold rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all whitespace-nowrap">
+                                        Calculer
+                                    </button>
+                                </div>
+                                <p id="cidr-input-help" class="text-[10px] text-gray-600 mt-1">Format : adresse/masque CIDR (ex: 10.0.0.0/8, 172.16.0.0/12)</p>
+                            </div>
+                            <div id="cidr-error" class="hidden mb-3 text-xs text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2" role="alert">
+                                <span class="font-medium">Format CIDR invalide.</span> Utilisez le format IP/masque (ex: 192.168.1.0/24). Masque entre 0 et 32.
+                            </div>
+                            <!-- IPv4 Results Grid -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                                <div class="bg-dark-800/50 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Réseau</p>
+                                    <p id="ipv4-network" class="text-sm font-mono text-accent-cyan">--</p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Broadcast</p>
+                                    <p id="ipv4-broadcast" class="text-sm font-mono text-accent-green">--</p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Première IP</p>
+                                    <p id="ipv4-first" class="text-sm font-mono text-white">--</p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Dernière IP</p>
+                                    <p id="ipv4-last" class="text-sm font-mono text-white">--</p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Masque</p>
+                                    <p id="ipv4-mask" class="text-sm font-mono text-gray-300">--</p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Wildcard</p>
+                                    <p id="ipv4-wildcard" class="text-sm font-mono text-gray-300">--</p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Hôtes</p>
+                                    <p id="ipv4-hosts" class="text-sm font-mono text-accent-cyan font-bold">--</p>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Classe / Type</p>
+                                    <p id="ipv4-class" class="text-sm font-mono text-gray-300">--</p>
+                                </div>
+                            </div>
+                            <!-- Subnet Split/Join Section -->
+                            <div id="subnet-split-section" class="hidden">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="text-sm font-semibold text-white">Découpage en sous-réseaux</h4>
+                                    <button onclick="resetSubnets()" class="text-xs text-gray-500 hover:text-accent-cyan transition-colors">Réinitialiser</button>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-xs">
+                                        <thead>
+                                            <tr class="text-gray-500 text-left">
+                                                <th class="py-1.5 px-2 font-medium">Sous-réseau</th>
+                                                <th class="py-1.5 px-2 font-medium">Plage</th>
+                                                <th class="py-1.5 px-2 font-medium">IPs utilisables</th>
+                                                <th class="py-1.5 px-2 font-medium text-center">Hôtes</th>
+                                                <th class="py-1.5 px-2 font-medium text-center">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="subnet-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Export Bar -->
+                        <div class="border-t border-white/6 px-6 py-3 flex flex-wrap items-center justify-between gap-2 bg-dark-900/30">
+                            <p class="text-[10px] text-gray-600">Exportez les résultats de tous les outils utilisés</p>
+                            <div class="flex gap-2">
+                                <button onclick="exportToolkit('txt')" class="text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-md transition-colors">.TXT</button>
+                                <button onclick="exportToolkit('json')" class="text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-md transition-colors">.JSON</button>
+                                <button onclick="exportToolkit('csv')" class="text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-md transition-colors">.CSV</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lab → Audit Bridge -->
+                    <div class="mt-10 text-center fade-in">
+                        <p class="text-xs text-gray-500 mb-3">Ces outils vous sont utiles ? Nos audits terrain vont beaucoup plus loin.</p>
+                        <a href="#"
+                            onclick="Calendly.initPopupWidget({url:'https://calendly.com/r-okemba-ornetwork/30min'});return false;"
+                            class="inline-flex items-center text-sm text-accent-cyan hover:text-white font-medium transition-colors gap-1.5">
+                            Discuter de votre projet avec un ingénieur
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- ========== VUE : EXPERTISE NAC ========== -->
@@ -3323,8 +3641,8 @@
                                     gains réels
                                     en entreprise, le ROI reste à démontrer. Analyse complète.</p>
                                 <button
-                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');this.textContent=this.textContent==='Lire la suite ↓'?'Réduire ↑':'Lire la suite ↓'"
-                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4">Lire la suite
+                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');var isOpen=this.parentElement.querySelector('.blog-full').classList.contains('open');this.textContent=isOpen?'Réduire ↑':'Lire la suite ↓';this.setAttribute('aria-expanded',isOpen)"
+                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4" aria-expanded="false">Lire la suite
                                     ↓</button>
                                 <div class="blog-full">
                                     <div class="border-t border-white/5 pt-6 mt-2 space-y-6">
@@ -3551,9 +3869,9 @@
                                                             class="w-full bg-dark-800 border border-white/10 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors placeholder:text-gray-600">
                                                     </div>
                                                     <div class="flex items-start gap-2">
-                                                        <input type="checkbox" id="rgpd-blog1" required
+                                                        <input type="checkbox" id="rgpd-q-wifi7" required
                                                             class="mt-1 bg-dark-800 border-white/20 text-accent-cyan rounded focus:ring-accent-cyan">
-                                                        <label for="rgpd-blog1" class="text-[10px] text-gray-600 leading-tight">
+                                                        <label for="rgpd-q-wifi7" class="text-[10px] text-gray-600 leading-tight">
                                                             J'accepte d'être recontacté(e) par email. Ma question pourra enrichir la FAQ publique de manière anonymisée.
                                                         </label>
                                                     </div>
@@ -3589,8 +3907,8 @@
                                     désactivé, certificats expirés silencieusement. Cinq erreurs que nous corrigeons
                                     systématiquement et qui causent 80 % des incidents NAC.</p>
                                 <button
-                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');this.textContent=this.textContent==='Lire la suite ↓'?'Réduire ↑':'Lire la suite ↓'"
-                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4">Lire la suite
+                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');var isOpen=this.parentElement.querySelector('.blog-full').classList.contains('open');this.textContent=isOpen?'Réduire ↑':'Lire la suite ↓';this.setAttribute('aria-expanded',isOpen)"
+                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4" aria-expanded="false">Lire la suite
                                     ↓</button>
                                 <div class="blog-full">
                                     <div class="border-t border-white/5 pt-6 mt-2 space-y-5">
@@ -3789,8 +4107,8 @@
                                     diagnostic
                                     roaming et validation drive-test.</p>
                                 <button
-                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');this.textContent=this.textContent==='Lire la suite ↓'?'Réduire ↑':'Lire la suite ↓'"
-                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4">Lire la suite
+                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');var isOpen=this.parentElement.querySelector('.blog-full').classList.contains('open');this.textContent=isOpen?'Réduire ↑':'Lire la suite ↓';this.setAttribute('aria-expanded',isOpen)"
+                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4" aria-expanded="false">Lire la suite
                                     ↓</button>
                                 <div class="blog-full">
                                     <div class="border-t border-white/5 pt-6 mt-2 space-y-6">
@@ -3976,8 +4294,8 @@
                                     over-the-air
                                     et stratégies de réduction.</p>
                                 <button
-                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');this.textContent=this.textContent==='Lire la suite ↓'?'Réduire ↑':'Lire la suite ↓'"
-                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4">Lire la suite
+                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');var isOpen=this.parentElement.querySelector('.blog-full').classList.contains('open');this.textContent=isOpen?'Réduire ↑':'Lire la suite ↓';this.setAttribute('aria-expanded',isOpen)"
+                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4" aria-expanded="false">Lire la suite
                                     ↓</button>
                                 <div class="blog-full">
                                     <div class="border-t border-white/5 pt-6 mt-2 space-y-6">
@@ -4162,8 +4480,8 @@
                                     profiler et
                                     isoler sans impact opérationnel.</p>
                                 <button
-                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');this.textContent=this.textContent==='Lire la suite ↓'?'Réduire ↑':'Lire la suite ↓'"
-                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4">Lire la suite
+                                    onclick="this.parentElement.querySelector('.blog-full').classList.toggle('open');var isOpen=this.parentElement.querySelector('.blog-full').classList.contains('open');this.textContent=isOpen?'Réduire ↑':'Lire la suite ↓';this.setAttribute('aria-expanded',isOpen)"
+                                    class="text-accent-cyan text-sm font-medium hover:underline mb-4" aria-expanded="false">Lire la suite
                                     ↓</button>
                                 <div class="blog-full">
                                     <div class="border-t border-white/5 pt-6 mt-2 space-y-6">
@@ -4731,7 +5049,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-300 mb-1.5">Type de besoin</label>
-                                    <select name="sujet"
+                                    <select name="sujet" required
                                         class="w-full px-4 py-3 bg-dark-800 border border-white/10 rounded-lg text-white focus:border-accent-cyan focus:outline-none transition text-sm">
                                         <option value="">Sélectionnez un sujet</option>
                                         <option value="audit-wifi">Audit Wi-Fi / Étude Ekahau</option>
@@ -5411,7 +5729,7 @@
             // === MOBILE MENU ===
             const burger = document.getElementById('burger');
             const mobileMenu = document.getElementById('mobile-menu');
-            if (burger && mobileMenu) { burger.addEventListener('click', () => { mobileMenu.classList.toggle('hidden') }) }
+            if (burger && mobileMenu) { burger.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); burger.setAttribute('aria-expanded', !mobileMenu.classList.contains('hidden')); }) }
 
             // === PARTICLE NETWORK ===
             const pc = document.getElementById('particles-canvas');
@@ -5482,6 +5800,7 @@
             // === ENGAGEMENT TABS (Blog Comments/Questions) ===
             window.switchEngagementTab = function (btn, panelId) {
                 const wrapper = btn.closest('.bg-dark-900');
+                if (!wrapper) return;
                 wrapper.querySelectorAll('.engagement-tab').forEach(t => t.classList.remove('active'));
                 wrapper.querySelectorAll('.engagement-panel').forEach(p => p.classList.remove('active'));
                 btn.classList.add('active');
@@ -5489,37 +5808,93 @@
                 if (panel) panel.classList.add('active');
             };
 
+            // Email validation helper
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            // Sanitize text to prevent XSS
+            function sanitizeText(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            // Show inline feedback message (replaces alert())
+            function showFormFeedback(container, message, type) {
+                const existing = container.querySelector('.form-success-msg, .form-error-msg');
+                if (existing) existing.remove();
+                const msg = document.createElement('div');
+                msg.className = type === 'success' ? 'form-success-msg' : 'form-error-msg';
+                msg.textContent = message;
+                msg.setAttribute('role', 'status');
+                msg.setAttribute('aria-live', 'polite');
+                container.appendChild(msg);
+                if (type === 'success') {
+                    setTimeout(() => { if (msg.parentNode) msg.remove(); }, 5000);
+                } else {
+                    setTimeout(() => { if (msg.parentNode) msg.remove(); }, 4000);
+                }
+            }
+
             window.submitComment = function (e, articleId) {
                 e.preventDefault();
                 const form = e.target;
+                const panel = form.closest('.engagement-panel');
                 const name = form.querySelector('input[type="text"]').value.trim();
                 const email = form.querySelector('input[type="email"]').value.trim();
                 const comment = form.querySelector('textarea').value.trim();
-                if (!name || !email || !comment) return;
+
+                // Validate required fields
+                if (!name || !email || !comment) {
+                    showFormFeedback(form, 'Veuillez remplir tous les champs obligatoires.', 'error');
+                    return;
+                }
+
+                // Validate email format
+                if (!isValidEmail(email)) {
+                    const emailInput = form.querySelector('input[type="email"]');
+                    if (emailInput) emailInput.classList.add('input-error');
+                    showFormFeedback(form, 'Veuillez entrer une adresse email valide.', 'error');
+                    setTimeout(() => { if (emailInput) emailInput.classList.remove('input-error'); }, 3000);
+                    return;
+                }
+
+                // Validate RGPD checkbox
+                const rgpdCheckbox = panel ? panel.querySelector('input[type="checkbox"]') : null;
+                if (rgpdCheckbox && !rgpdCheckbox.checked) {
+                    showFormFeedback(form, 'Veuillez accepter la politique de confidentialité.', 'error');
+                    return;
+                }
 
                 // Rate limit: 1 comment per 60s per article
                 const lastSubmit = window['_lastComment_' + articleId] || 0;
                 if (Date.now() - lastSubmit < 60000) {
-                    alert('Merci de patienter 60 secondes entre chaque commentaire.');
+                    showFormFeedback(form, 'Merci de patienter 60 secondes entre chaque commentaire.', 'error');
                     return;
                 }
                 window['_lastComment_' + articleId] = Date.now();
 
-                // Show confirmation
+                // Show confirmation (sanitized against XSS)
                 const list = document.getElementById('comments-list-' + articleId);
+                if (!list) return;
                 const emptyMsg = list.querySelector('.italic');
                 if (emptyMsg) emptyMsg.remove();
 
+                const safeName = sanitizeText(name);
+                const safeComment = sanitizeText(comment);
                 const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                const safeInitials = sanitizeText(initials);
+
                 const item = document.createElement('div');
                 item.className = 'comment-item';
                 item.innerHTML = `
                     <div class="flex items-center gap-2 mb-2">
-                        <span class="w-7 h-7 rounded-full bg-dark-700 flex items-center justify-center text-xs font-bold text-gray-400">${initials}</span>
-                        <span class="text-sm font-medium text-gray-300">${name}</span>
+                        <span class="w-7 h-7 rounded-full bg-dark-700 flex items-center justify-center text-xs font-bold text-gray-400">${safeInitials}</span>
+                        <span class="text-sm font-medium text-gray-300">${safeName}</span>
                         <span class="text-xs text-gray-600">en attente de modération</span>
                     </div>
-                    <p class="text-sm text-gray-500 italic leading-relaxed ml-9">${comment}</p>
+                    <p class="text-sm text-gray-500 italic leading-relaxed ml-9">${safeComment}</p>
                 `;
                 list.appendChild(item);
 
@@ -5528,44 +5903,72 @@
                 if (counter) counter.textContent = parseInt(counter.textContent || '0') + 1;
 
                 form.reset();
-                alert('Commentaire envoyé. Il sera visible après modération par notre équipe.');
+                showFormFeedback(form, 'Commentaire envoyé ! Il sera visible après modération.', 'success');
             };
 
             window.submitQuestion = function (form, articleId) {
                 const email = form.querySelector('input[type="email"]').value.trim();
                 const question = form.querySelector('input[type="text"]').value.trim();
-                if (!email || !question) return;
+
+                if (!email || !question) {
+                    showFormFeedback(form, 'Veuillez remplir tous les champs obligatoires.', 'error');
+                    return;
+                }
+
+                if (!isValidEmail(email)) {
+                    const emailInput = form.querySelector('input[type="email"]');
+                    if (emailInput) emailInput.classList.add('input-error');
+                    showFormFeedback(form, 'Veuillez entrer une adresse email valide.', 'error');
+                    setTimeout(() => { if (emailInput) emailInput.classList.remove('input-error'); }, 3000);
+                    return;
+                }
+
+                // Validate RGPD checkbox
+                const rgpdCheckbox = form.querySelector('input[type="checkbox"]');
+                if (rgpdCheckbox && !rgpdCheckbox.checked) {
+                    showFormFeedback(form, 'Veuillez accepter la politique de confidentialité.', 'error');
+                    return;
+                }
+
+                // Rate limit: 1 question per 120s per article
+                const lastSubmit = window['_lastQuestion_' + articleId] || 0;
+                if (Date.now() - lastSubmit < 120000) {
+                    showFormFeedback(form, 'Merci de patienter 2 minutes entre chaque question.', 'error');
+                    return;
+                }
+                window['_lastQuestion_' + articleId] = Date.now();
+
                 form.reset();
-                alert('Question envoyée. Notre équipe vous répondra sous 24-48h à l\'adresse indiquée.');
+                showFormFeedback(form, 'Question envoyée ! Réponse sous 24-48h à votre adresse.', 'success');
             };
 
             // === TOOLKIT INGENIEUR ===
+            const toolIds = ['wifi', 'dhcp', 'mac', 'ipv4', 'fspl'];
+            const inactiveTabClass = "pb-2 text-sm font-medium text-gray-500 hover:text-gray-300 border-b-2 border-transparent transition-colors px-3 py-2";
+            const activeTabClass = "pb-2 text-sm font-semibold text-accent-cyan border-b-2 border-accent-cyan transition-colors px-3 py-2";
+
             window.switchToolkitTab = function (tab) {
-                document.getElementById('tool-wifi').classList.add('hidden');
-                document.getElementById('tool-dhcp').classList.add('hidden');
-                document.getElementById('tool-mac').classList.add('hidden');
-                document.getElementById('tool-ipv4').classList.add('hidden');
-                document.getElementById('tool-fspl').classList.add('hidden');
-
-                const inactiveClass = "pb-2 text-sm font-medium text-gray-500 hover:text-gray-300 border-b-2 border-transparent transition-colors px-1";
-                document.getElementById('tab-wifi').className = inactiveClass;
-                document.getElementById('tab-dhcp').className = inactiveClass;
-                document.getElementById('tab-mac').className = inactiveClass;
-                document.getElementById('tab-ipv4').className = inactiveClass;
-                document.getElementById('tab-fspl').className = inactiveClass;
-
-                document.getElementById('tool-' + tab).classList.remove('hidden');
-                document.getElementById('tab-' + tab).className = "pb-2 text-sm font-semibold text-accent-cyan border-b-2 border-accent-cyan transition-colors";
+                toolIds.forEach(function (id) {
+                    const toolEl = document.getElementById('tool-' + id);
+                    const tabEl = document.getElementById('tab-' + id);
+                    if (toolEl) toolEl.classList.add('hidden');
+                    if (tabEl) { tabEl.className = inactiveTabClass; tabEl.setAttribute('aria-selected', 'false'); }
+                });
+                const activeToolEl = document.getElementById('tool-' + tab);
+                const activeTabEl = document.getElementById('tab-' + tab);
+                if (activeToolEl) activeToolEl.classList.remove('hidden');
+                if (activeTabEl) { activeTabEl.className = activeTabClass; activeTabEl.setAttribute('aria-selected', 'true'); }
             };
 
             window.calcRF = function (source) {
-                let dbmInput = document.getElementById('calc-dbm');
-                let mwInput = document.getElementById('calc-mw');
-                let dbiInput = document.getElementById('calc-dbi').value || 0;
+                const dbmInput = document.getElementById('calc-dbm');
+                const mwInput = document.getElementById('calc-mw');
+                const dbiEl = document.getElementById('calc-dbi');
+                if (!dbmInput || !mwInput || !dbiEl) return;
 
                 let dbm = parseFloat(dbmInput.value);
                 let mw = parseFloat(mwInput.value);
-                let dbi = parseFloat(dbiInput);
+                const dbi = parseFloat(dbiEl.value) || 0;
 
                 if (source === 'dbm' && !isNaN(dbm)) {
                     mw = Math.pow(10, dbm / 10);
@@ -5577,23 +5980,29 @@
                     if (isNaN(dbm) && !isNaN(mw) && mw > 0) dbm = 10 * Math.log10(mw);
                 }
 
+                const eirpDbmEl = document.getElementById('eirp-dbm');
+                const eirpMwEl = document.getElementById('eirp-mw');
+                if (!eirpDbmEl || !eirpMwEl) return;
+
                 if (!isNaN(dbm)) {
-                    let eirpDbm = dbm + dbi;
-                    let eirpMw = Math.pow(10, eirpDbm / 10);
-                    document.getElementById('eirp-dbm').innerHTML = eirpDbm.toFixed(1) + ' <span class="text-sm font-normal text-gray-400">dBm</span>';
-                    document.getElementById('eirp-mw').innerHTML = Math.round(eirpMw) + ' <span class="text-sm font-normal text-accent-green/70">mW</span>';
+                    const eirpDbm = dbm + dbi;
+                    const eirpMw = Math.pow(10, eirpDbm / 10);
+                    eirpDbmEl.innerHTML = eirpDbm.toFixed(1) + ' <span class="text-sm font-normal text-gray-400">dBm</span>';
+                    eirpMwEl.innerHTML = Math.round(eirpMw) + ' <span class="text-sm font-normal text-accent-green/70">mW</span>';
                 } else {
-                    document.getElementById('eirp-dbm').innerHTML = '-- <span class="text-sm font-normal text-gray-400">dBm</span>';
-                    document.getElementById('eirp-mw').innerHTML = '-- <span class="text-sm font-normal text-accent-green/70">mW</span>';
+                    eirpDbmEl.innerHTML = '-- <span class="text-sm font-normal text-gray-400">dBm</span>';
+                    eirpMwEl.innerHTML = '-- <span class="text-sm font-normal text-accent-green/70">mW</span>';
                 }
             };
 
             window.generateOption43 = function () {
-                const input = document.getElementById('wlc-ips').value;
+                const inputEl = document.getElementById('wlc-ips');
                 const errEl = document.getElementById('dhcp-error');
                 const hexOut = document.getElementById('dhcp-hex-out');
                 const cmdOut = document.getElementById('dhcp-cmd-out');
+                if (!inputEl || !errEl || !hexOut || !cmdOut) return;
 
+                const input = inputEl.value;
                 if (!input.trim()) {
                     errEl.classList.add('hidden');
                     hexOut.textContent = '';
@@ -5609,15 +6018,14 @@
 
                 if (ips.length > 4) valid = false;
 
-                for (let ip of ips) {
+                for (const ip of ips) {
                     if (!ipRegex.test(ip)) {
                         valid = false;
                         break;
                     }
-                    let parts = ip.split('.');
-                    for (let p of parts) {
-                        let hex = parseInt(p).toString(16).padStart(2, '0');
-                        hexString += hex;
+                    const parts = ip.split('.');
+                    for (const p of parts) {
+                        hexString += parseInt(p).toString(16).padStart(2, '0');
                     }
                 }
 
@@ -5636,12 +6044,14 @@
 
             // Outil 3 : MAC Formatter
             window.formatMac = function () {
-                const input = document.getElementById('mac-input').value;
+                const inputEl = document.getElementById('mac-input');
                 const errEl = document.getElementById('mac-error');
                 const outCisco = document.getElementById('mac-cisco-out');
                 const outStd = document.getElementById('mac-std-out');
                 const outWin = document.getElementById('mac-win-out');
+                if (!inputEl || !errEl || !outCisco || !outStd || !outWin) return;
 
+                const input = inputEl.value;
                 if (!input.trim()) {
                     errEl.classList.add('hidden');
                     outCisco.textContent = ''; outStd.textContent = ''; outWin.textContent = '';
@@ -5655,26 +6065,23 @@
                     outCisco.textContent = ''; outStd.textContent = ''; outWin.textContent = '';
                 } else {
                     errEl.classList.add('hidden');
-
-                    const cisco = clean.match(/.{1,4}/g).join('.');
-                    const std = clean.match(/.{1,2}/g).join(':');
-                    const win = clean.match(/.{1,2}/g).join('-');
-
-                    outCisco.textContent = cisco;
-                    outStd.textContent = std;
-                    outWin.textContent = win;
+                    outCisco.textContent = clean.match(/.{1,4}/g).join('.');
+                    outStd.textContent = clean.match(/.{1,2}/g).join(':');
+                    outWin.textContent = clean.match(/.{1,2}/g).join('-').toUpperCase();
                 }
             };
 
             // Outil 4 : FSPL Calculator
             window.calcFSPL = function () {
-                const distInput = document.getElementById('fspl-dist').value;
-                const freq = parseFloat(document.getElementById('fspl-freq').value);
+                const distEl = document.getElementById('fspl-dist');
+                const freqEl = document.getElementById('fspl-freq');
                 const resultOut = document.getElementById('fspl-result');
+                if (!distEl || !freqEl || !resultOut) return;
 
-                const distM = parseFloat(distInput);
+                const distM = parseFloat(distEl.value);
+                const freq = parseFloat(freqEl.value);
 
-                if (isNaN(distM) || distM <= 0) {
+                if (isNaN(distM) || distM <= 0 || isNaN(freq) || freq <= 0) {
                     resultOut.innerHTML = '-- <span class="text-sm font-normal text-red-400/70">dB</span>';
                     return;
                 }
@@ -5722,6 +6129,7 @@
             function renderSubnetTable() {
                 const tbody = document.getElementById('subnet-table-body');
                 const section = document.getElementById('subnet-split-section');
+                if (!tbody || !section) return;
                 if (!subnetList.length) { section.classList.add('hidden'); return; }
                 section.classList.remove('hidden');
 
@@ -5781,7 +6189,7 @@
             };
 
             window.calcSubnet = function () {
-                const input = document.getElementById('cidr-input').value.trim();
+                const inputEl = document.getElementById('cidr-input');
                 const errEl = document.getElementById('cidr-error');
                 const netEl = document.getElementById('ipv4-network');
                 const broadEl = document.getElementById('ipv4-broadcast');
@@ -5791,11 +6199,15 @@
                 const hostsEl = document.getElementById('ipv4-hosts');
                 const wildcardEl = document.getElementById('ipv4-wildcard');
                 const classEl = document.getElementById('ipv4-class');
+                if (!inputEl || !errEl || !netEl || !broadEl || !firstEl || !lastEl || !maskEl || !hostsEl || !wildcardEl || !classEl) return;
+
+                const input = inputEl.value.trim();
+                const splitSection = document.getElementById('subnet-split-section');
 
                 const resetUI = () => {
                     [netEl, broadEl, firstEl, lastEl, maskEl, wildcardEl, classEl].forEach(el => el.textContent = '--');
                     hostsEl.textContent = '--';
-                    document.getElementById('subnet-split-section').classList.add('hidden');
+                    if (splitSection) splitSection.classList.add('hidden');
                 };
 
                 const ipCidrRegex = /^(\d{1,3}\.){3}\d{1,3}\/\d{1,2}$/;
@@ -5847,45 +6259,47 @@
             // Global Toolkit Export
             window.exportToolkit = function (format = 'txt') {
                 const data = {};
+                const getTextSafe = (id) => { const el = document.getElementById(id); return el ? el.textContent.trim() : ''; };
+                const getValSafe = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
 
                 // RF
-                const eirpDbm = document.getElementById('eirp-dbm').textContent.trim();
-                const eirpMw = document.getElementById('eirp-mw').textContent.trim();
-                if (!eirpDbm.startsWith('--')) {
+                const eirpDbm = getTextSafe('eirp-dbm');
+                const eirpMw = getTextSafe('eirp-mw');
+                if (eirpDbm && !eirpDbm.startsWith('--')) {
                     data.rf_calculator = { eirp_dbm: eirpDbm, eirp_mw: eirpMw };
                 }
 
                 // DHCP
-                const hexOut = document.getElementById('dhcp-hex-out').textContent;
-                const cmdOut = document.getElementById('dhcp-cmd-out').textContent;
+                const hexOut = getTextSafe('dhcp-hex-out');
+                const cmdOut = getTextSafe('dhcp-cmd-out');
                 if (hexOut) {
                     data.dhcp_option_43 = { hex_value: hexOut, command: cmdOut };
                 }
 
                 // MAC
-                const ciscoMAC = document.getElementById('mac-cisco-out').textContent;
-                const stdMAC = document.getElementById('mac-std-out').textContent;
+                const ciscoMAC = getTextSafe('mac-cisco-out');
+                const stdMAC = getTextSafe('mac-std-out');
                 if (ciscoMAC) {
                     data.mac_formatter = { cisco_ios: ciscoMAC, standard: stdMAC };
                 }
 
                 // FSPL
-                const fsplRes = document.getElementById('fspl-result').textContent.trim();
-                if (!fsplRes.startsWith('--')) {
+                const fsplRes = getTextSafe('fspl-result');
+                if (fsplRes && !fsplRes.startsWith('--')) {
                     data.fspl = { loss: fsplRes };
                 }
 
                 // IPv4 Subnet
-                const ipv4Net = document.getElementById('ipv4-network').textContent.trim();
+                const ipv4Net = getTextSafe('ipv4-network');
                 if (ipv4Net && ipv4Net !== '--') {
                     data.ipv4_calculator = {
-                        cidr_input: document.getElementById('cidr-input').value,
+                        cidr_input: getValSafe('cidr-input'),
                         network: ipv4Net,
-                        first_ip: document.getElementById('ipv4-first').textContent,
-                        last_ip: document.getElementById('ipv4-last').textContent,
-                        broadcast: document.getElementById('ipv4-broadcast').textContent,
-                        mask: document.getElementById('ipv4-mask').textContent,
-                        hosts: document.getElementById('ipv4-hosts').textContent
+                        first_ip: getTextSafe('ipv4-first'),
+                        last_ip: getTextSafe('ipv4-last'),
+                        broadcast: getTextSafe('ipv4-broadcast'),
+                        mask: getTextSafe('ipv4-mask'),
+                        hosts: getTextSafe('ipv4-hosts')
                     };
                 }
 
